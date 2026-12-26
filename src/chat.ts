@@ -269,9 +269,14 @@ const sayMessages$ = Events.pipe(
   mergeMap((m: IEventSay) =>
     Server.findById(m.data.server)
       .exec()
+      .catch((er) => {
+        console.error('Could not find server for chat message', er.message);
+
+        return null;
+      })
       .then((s) => ({ m, s }))
   ),
-  filter(({ s }) => !!s),
+  filter(({ s }) => !!(s && s.chat && s.chat.server)),
   map(({ m, s }) => ({
     user: m.data.usr,
     message: m.data.message,
@@ -306,7 +311,11 @@ sayMessages$
         })
       );
 
-      return post.then((x) => x.data);
+      // An error here would end the subscription and stop the app.
+      return post.then(
+        (x) => x.data,
+        (er) => console.error('Could not send chat message', er.message)
+      );
     })
   )
   .subscribe();

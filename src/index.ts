@@ -35,6 +35,9 @@ import { setupDiscord } from './discord';
 const RUN_SERVER_QUERY = process.env.RUN_SERVER_QUERY === 'true';
 const RUN_CHAT_QUERY = process.env.RUN_CHAT_QUERY === 'true';
 
+// Bun stops the app when nothing handles a rejected promise. Old Node.js versions only logged it.
+process.on('unhandledRejection', (er) => console.error('Unhandled rejection:', er));
+
 function configureApp() {
   const app = express();
 

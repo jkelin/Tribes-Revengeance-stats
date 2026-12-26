@@ -203,7 +203,8 @@ export let redisSubClient: RedisClient | undefined;
 
 function createRedisClient(url: string) {
   return new Promise<RedisClient>((resolve, reject) => {
-    const client = createClient({ url });
+    // Redis older than version 6 supports only RESP 2.
+    const client = createClient({ url, RESP: 2 });
 
     client.on('error', reject);
 

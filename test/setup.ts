@@ -24,6 +24,7 @@ const testEnv = {
   RUN_SERVER_QUERY: 'false',
   RUN_CHAT_QUERY: 'true',
   RUN_DISCORD: 'false',
+  MASTER_SERVERS: 'one.invalid,two.invalid',
   PORT: findFreePort(),
   TZ: 'UTC',
 };

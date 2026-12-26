@@ -2,6 +2,7 @@ import axios from 'axios';
 import { CronJob } from 'cron';
 import { maxBy, meanBy, minBy, sortBy, sumBy, values } from 'lodash';
 import moment from 'moment';
+import net from 'net';
 import path from 'path';
 import { sha1FileSync } from 'sha1-file';
 import { Request } from '../node_modules/@types/express-serve-static-core';
@@ -12,6 +13,33 @@ import StatNames from './data/statnames.json';
 import StatOrder from './data/statorder.json';
 import { removeDiacritics } from './removeAccents';
 import { IFullReportPlayer, INews } from './types';
+
+const nonPublicNetworks = new net.BlockList();
+
+[
+  '0.0.0.0/8',
+  '10.0.0.0/8',
+  '100.64.0.0/10', // Carrier-grade NAT, also Tailscale
+  '127.0.0.0/8',
+  '169.254.0.0/16',
+  '172.16.0.0/12',
+  '192.0.0.0/24',
+  '192.0.2.0/24',
+  '192.88.99.0/24',
+  '192.168.0.0/16',
+  '198.18.0.0/15',
+  '198.51.100.0/24',
+  '203.0.113.0/24',
+  '224.0.0.0/3', // Multicast, reserved and broadcast
+].forEach((network) => {
+  const [address, prefix] = network.split('/');
+  nonPublicNetworks.addSubnet(address, Number(prefix));
+});
+
+/** False for everything that is not a public IPv4 address. */
+export function isPublicIp(ip: string) {
+  return net.isIPv4(ip) && !nonPublicNetworks.check(ip);
+}
 
 export function tryConvertIpv6ToIpv4(ip: string) {
   const regex = /^::ffff:([0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3})$/;
@@ -105,7 +133,8 @@ export function getFullMapName(map: string) {
 
 export const handlebarsHelpers: Record<string, (...params: any[]) => string> = {
   json(context) {
-    return JSON.stringify(context);
+    // The result goes into HTML without escaping, so it must not contain tags.
+    return JSON.stringify(context).replace(/</g, '\\u003c');
   },
   urlencode(context) {
     return encodeURIComponent(context);

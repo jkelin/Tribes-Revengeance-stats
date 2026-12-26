@@ -1,5 +1,6 @@
 import { beforeAll, expect, test } from 'bun:test';
 
+import { Server } from '../src/db';
 import { APP_URL, MATCH_ID, OFFLINE_SERVER_ID, seed, SERVER_ID } from './support';
 
 beforeAll(seed);
@@ -44,6 +45,16 @@ test.each([
   expect(response.status).toBe(200);
   expect(response.headers.get('content-type')).toBe('text/html; charset=utf-8');
   expect(pageContent(await response.text())).toMatchSnapshot();
+});
+
+test('home page says when no server is online', async () => {
+  await Server.updateMany({}, { $set: { lastseen: new Date(Date.now() - 5 * 60 * 1000) } }).exec();
+
+  try {
+    expect(await (await fetch(APP_URL)).text()).toContain('No servers online');
+  } finally {
+    await seed();
+  }
 });
 
 test('server page shows the live state and the population chart', async () => {

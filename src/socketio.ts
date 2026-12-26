@@ -13,6 +13,11 @@ export function initSocketIO(server: Server) {
     socket.on('say', (data) => {
       const nameRegex = /^[A-Za-z0-9\| \-_\?\!\*\/:\.]{3,29}$/;
       const messageRegex = /^[A-Za-z0-9\| \-_\?\!\*\/:\.]{1,196}$/;
+      // Any client can send anything here, also nothing.
+      if (!data || [data.server, data.usr, data.message].some((x) => typeof x !== 'string')) {
+        return;
+      }
+
       if (nameRegex.test(data.usr) && messageRegex.test(data.message)) {
         Events.next({ type: 'say', data: { server: data.server, usr: data.usr, message: data.message } });
       }

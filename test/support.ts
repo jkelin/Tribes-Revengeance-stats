@@ -182,6 +182,8 @@ export async function seed() {
     })) as any
   );
 
+  // Points from other test files could be in another interval of the chart.
+  await influx.query('DELETE FROM population');
   await influx.writePoints([
     {
       measurement: 'population',

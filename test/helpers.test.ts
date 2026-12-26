@@ -5,6 +5,7 @@ import {
   getClientIp,
   getFullMapName,
   handlebarsHelpers as helpers,
+  isPublicIp,
   matchClan,
   prepareStats,
   removeSpaces,
@@ -15,6 +16,32 @@ import {
 } from '../src/helpers';
 import { removeDiacritics } from '../src/removeAccents';
 import { reportPlayer } from './support';
+
+test.each([
+  ['8.8.8.8', true],
+  ['100.63.255.255', true],
+  ['100.128.0.0', true],
+  ['172.32.0.1', true],
+  ['223.255.255.255', true],
+  ['0.0.0.0', false],
+  ['10.1.2.3', false],
+  ['100.64.0.0', false],
+  ['100.127.255.255', false],
+  ['127.0.0.1', false],
+  ['169.254.169.254', false],
+  ['172.31.255.255', false],
+  ['192.168.1.1', false],
+  ['198.19.0.1', false],
+  ['203.0.113.5', false],
+  ['224.0.0.1', false],
+  ['255.255.255.255', false],
+  ['::1', false],
+  ['::ffff:10.0.0.1', false],
+  ['localhost', false],
+  ['', false],
+])('isPublicIp(%p) is %p', (ip, expected) => {
+  expect(isPublicIp(ip)).toBe(expected);
+});
 
 test.each([
   ['::ffff:192.0.2.1', '192.0.2.1'],

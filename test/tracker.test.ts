@@ -1,4 +1,4 @@
-import { afterAll, beforeEach, describe, expect, mock, spyOn, test } from 'bun:test';
+import { beforeEach, describe, expect, test } from 'bun:test';
 
 import { influx, Match, Player, Server } from '../src/db';
 import Events from '../src/events';
@@ -8,13 +8,7 @@ import { APP_URL, basicReport, clearDatabase, reportPlayer, waitFor } from './su
 const IP = '8.8.8.8';
 const ID = `${IP}:7777`;
 
-// The tracker always writes to the database "tribes", so tests must not let it reach InfluxDB.
-const writePoints = spyOn(influx, 'writePoints').mockResolvedValue(undefined);
-
-afterAll(() => mock.restore());
-
 beforeEach(async () => {
-  writePoints.mockClear();
   await clearDatabase();
 });
 
@@ -22,6 +16,7 @@ describe('server query data', () => {
   const data = () => ({ ...JSON.parse(JSON.stringify(basicReport)), ip: IP });
 
   test('creates the server and its players, and records the population', async () => {
+    await influx.query('DELETE FROM population');
     const events: any[] = [];
     const subscription = Events.subscribe((event) => events.push(event));
     await handleTribesServerData(data());
@@ -32,9 +27,8 @@ describe('server query data', () => {
     expect(server.lastdata.players).toHaveLength(2);
     expect(await Player.countDocuments({ minutesonline: 0 }).exec()).toBe(2);
     expect(events).toMatchObject([{ type: 'player-count-change', data: { server: ID } }]);
-    expect(writePoints.mock.calls[0][0]).toEqual([
-      { measurement: 'population', fields: { players: '2' }, tags: { server: ID } },
-    ] as any);
+    const population = await influx.query<any>('SELECT players, server FROM population');
+    expect(population.map((x) => [x.server, x.players])).toEqual([[ID, 2]]);
   });
 
   test('counts time online once per minute', async () => {

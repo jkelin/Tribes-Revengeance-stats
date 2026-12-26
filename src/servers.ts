@@ -59,6 +59,10 @@ router.get(
         getMatchesData(parsePage(req.query.page), parseSort(req.query.sort), { server: id }),
       ]);
 
+      if (!data[0]) {
+        return res.status(404).render('server');
+      }
+
       const compDate = new Date();
       compDate.setMinutes(compDate.getMinutes() - 2);
 
@@ -123,7 +127,8 @@ router.get(
 router.get(
   '/servers.json',
   asyncHandler(async (req, res) => {
-    const data = await Server.find().sort({ lastseen: -1 }).exec();
+    // Never send the chat settings, because they contain the WebAdmin login.
+    const data = await Server.find().select({ chat: 0 }).sort({ lastseen: -1 }).exec();
 
     res.json(data);
   })

@@ -87,7 +87,7 @@ function getFullReportForPlayer(player: IPlayerModel): IFullReportPlayer {
 router.get(
   '/player/:name.json',
   asyncHandler(async (req, res) => {
-    const name = decodeURIComponent(req.params.name as string);
+    const name = req.params.name as string;
     const similar = await findRelatedNicknames(name);
     // const data = await Player.where({ _id: name }).findOne();
 
@@ -101,9 +101,14 @@ router.get(
 router.get(
   '/player/:name',
   asyncHandler(async (req, res) => {
-    const name = decodeURIComponent(req.params.name as string);
+    const name = req.params.name as string;
     const similar = await findRelatedNicknames(name);
-    const data: IPlayerModel = (await Player.where('_id').equals(name).findOne().exec())!;
+    const data: IPlayerModel | null = await Player.where('_id').equals(name).findOne().exec();
+
+    if (!data) {
+      return res.status(404).render('player');
+    }
+
     const matches = await getMatchesData(parsePage(req.query.page), parseSort(req.query.sort), {
       player: name,
       perPage: 10,
@@ -160,7 +165,7 @@ router.get(
 router.get(
   '/persona/:name',
   asyncHandler(async (req, res) => {
-    const name = decodeURIComponent(req.params.name as string);
+    const name = req.params.name as string;
     const names: IPlayerModel[] = (await Player.where('normalizedName')
       .equals(cleanPlayerName(name))
       .find()
@@ -168,7 +173,7 @@ router.get(
       .exec()) as any;
 
     if (names.length < 1) {
-      return res.render('persona');
+      return res.status(404).render('persona');
     }
 
     const fullReports = names.map(getFullReportForPlayer);

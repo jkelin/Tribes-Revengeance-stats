@@ -1,6 +1,7 @@
 import crypto from 'crypto';
 import express from 'express';
 import _ from 'lodash';
+import { isValidObjectId } from 'mongoose';
 
 import { getChatFor } from './chat';
 import { IMatchModel, Match, Player, Server } from './db';
@@ -44,27 +45,39 @@ function generateResultInfo(data: ITribesServerQueryResponse) {
   }
 }
 
-function getMatchData(id: string) {
+/** Resolves to null if the match does not exist. */
+async function getMatchData(id: string) {
+  if (!isValidObjectId(id)) {
+    return null;
+  }
+
   return Match.where('_id')
     .equals(id)
     .findOne()
     .exec()
-    .then((data: IMatchModel | null) => data!)
-    .then((data) => ({
-      id: data._id,
-      when: data.when,
-      result: generateResultInfo(data.basicReport),
-      info: { ...data.basicReport, players: undefined },
-      team1: getPlayersForTeam(data, data.basicReport.teamone),
-      team2: getPlayersForTeam(data, data.basicReport.teamtwo),
-      stats: prepareStats(data.fullReport.players),
-    }));
+    .then(
+      (data: IMatchModel | null) =>
+        data && {
+          id: data._id,
+          when: data.when,
+          result: generateResultInfo(data.basicReport),
+          info: { ...data.basicReport, players: undefined },
+          team1: getPlayersForTeam(data, data.basicReport.teamone),
+          team2: getPlayersForTeam(data, data.basicReport.teamtwo),
+          stats: prepareStats(data.fullReport.players),
+        }
+    );
 }
 
 router.get(
   '/matches/:id.json',
   asyncHandler(async (req, res, next) => {
     const data = await getMatchData(req.params.id as string);
+
+    if (!data) {
+      res.status(404).json({ error: 'Match not found' });
+      return;
+    }
 
     res.json(data);
   })
@@ -74,6 +87,10 @@ router.get(
   '/matches/:id',
   asyncHandler(async (req, res, next) => {
     const data = await getMatchData(req.params.id as string);
+
+    if (!data) {
+      return res.status(404).render('match');
+    }
 
     res.render('match', data);
   })

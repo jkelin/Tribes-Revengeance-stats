@@ -8,6 +8,7 @@ import { isValid } from './anticheat';
 import { influx, IPlayer, IPlayerModel, IServer, IServerModel, Match, Player, Server } from './db';
 import Events, { selfEventId } from './events';
 import { cleanPlayerName, getClientIp, getFullMapName } from './helpers';
+import { findOrRegisterServer } from './serverQuery';
 import { emitter } from './ticker';
 import { IFullReport, ITribesServerQueryResponse, IUploadedData, IUploadedPlayer } from './types';
 
@@ -88,7 +89,7 @@ export async function handleTribesServerData(data: ITribesServerQueryResponse) {
 
   if (!server.country) {
     const location = geoip.lookup(server.ip);
-    server.country = location!.country.toLowerCase();
+    server.country = location ? location.country.toLowerCase() : '';
   }
 
   await server.save();
@@ -101,22 +102,17 @@ export async function pushPlayersTrackings(serverIdIn: string, data: ITribesServ
     lastTrackings[serverIdIn] = 0;
   }
 
-  await influx.writePoints(
-    [
-      {
-        measurement: 'population',
-        fields: {
-          players: data.numplayers,
-        },
-        tags: {
-          server: serverIdIn,
-        },
-      },
-    ],
+  await influx.writePoints([
     {
-      database: 'tribes',
-    }
-  );
+      measurement: 'population',
+      fields: {
+        players: data.numplayers,
+      },
+      tags: {
+        server: serverIdIn,
+      },
+    },
+  ]);
 
   if (lastTrackings[serverIdIn] + 60 * 1000 >= Date.now()) {
     return;
@@ -281,7 +277,13 @@ export async function saveMatchResult(ip: string, port: number, fullReport: IUpl
   const id = ip + ':' + port;
 
   // Server.where({ _id: '45.32.157.166:8777' })
-  const server = (await Server.where('_id').equals(id).findOne().exec())!;
+  const server = await findOrRegisterServer(ip, port);
+
+  // The report has no map, team scores or server name, so the match page needs the server data.
+  if (!server) {
+    console.warn('Match not saved, because the server is unknown and does not answer', id);
+    return;
+  }
 
   const match = new Match({
     server: id,
@@ -330,8 +332,8 @@ router.post(
       object.players.filter((p) => !p.isUntracked).map((player) => handlePlayer(player, ip!, object.port))
     );
 
-    await addServerLastFullReport(ip, object.port);
-
     await saveMatchResult(ip, object.port, object);
+
+    await addServerLastFullReport(ip, object.port);
   })
 );

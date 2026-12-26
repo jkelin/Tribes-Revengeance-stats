@@ -16,7 +16,39 @@ exports[`page: home 1`] = `
   </ul>
 </div>
 <div class="col-lg-10 col-lg-offset-2 main">
-  <a href="https://openspy.net/server-list/tribesv">Server List - OpenSpy</a>
+  <h2 id="servers">Online servers</h2>
+  <table class="table table-bordered servertable">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th class="hidden-xs">Address</th>
+        <th>Map</th>
+        <th>Players</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="server-map-row">
+        <td><a href="/server/10.1.2.3%3A7777">Test Arena</a> <small class="f32 fireflag">
+	<span class="flag us" title="United States of America"></span>
+</small></td>
+        <td class="hidden-xs">10.1.2.3:7777</td>
+        <td class="server-map-td">
+          <div class="server-map">
+            <span class="server-map-description">
+              [CTF] Feigned Beliefs
+            </span>
+            <span class="server-map-thumbnail hidden-xs">
+              <a href="https://map-images.tribesrevengeance.net/loadscreens-chopped/mp-vm-feignedbeliefs.jpg" target="_blank">
+                <img width="91" height="44" src="/static/loadscreens-chopped-thumbnails/mp-vm-feignedbeliefs.jpg"
+                  alt="Feigned Beliefs (VM)">
+              </a>
+            </span>
+          </div>
+        </td>
+        <td>2</td>
+      </tr>
+    </tbody>
+  </table>
   <h2 id="kills">Greatest killers</h2>
   <table class="table table-bordered playertable table-hover">
   	<thead>

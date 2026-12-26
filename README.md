@@ -30,7 +30,8 @@ In the future it would be great to migrate onto a database with a strict schema,
 
 ### Stat and server tracking
 
-- [Qtracker](https://www.qtracker.com/) master server is polled periodically to acquire list of server addresses
+- GameSpy master servers are asked once per minute for the list of server addresses, with the protocol that the game uses (server browsing version 2). Set `MASTER_SERVERS` to a comma-separated list of hosts to change them. The default is `tribesv.ms15.tribesv.org`, the host that the game asks, and `master.renwspy.com`
+  - Known servers from the database are used when no master server lists any
 - Servers are queried using GameSpy QR2 protocol on their UDP diagnostic ports. This returns basic server information like name, scores, current players, their teams and scores (not Tribes stats).
   - This happens periodically every second for each active server
   - This data is used for server detail screen to see who is online

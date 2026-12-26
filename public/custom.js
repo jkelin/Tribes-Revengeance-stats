@@ -1,5 +1,5 @@
 (function scrollChat() {
-  window.addEventListener('load', function() {
+  window.addEventListener('load', function () {
     var chat = document.getElementById('chat-container');
     if (chat) {
       chat.scrollTop = chat.scrollHeight;
@@ -9,14 +9,14 @@
 
 function requires(scriptNames, cb) {
   var loaded = scriptNames
-    .filter(function(n) {
+    .filter(function (n) {
       return window._scripts[n];
     })
-    .reduce(function(a) {
+    .reduce(function (a) {
       return a + 1;
     }, 0);
-  scriptNames.forEach(function(name) {
-    document.getElementById('script-' + name).addEventListener('load', function() {
+  scriptNames.forEach(function (name) {
+    document.getElementById('script-' + name).addEventListener('load', function () {
       loaded++;
       if (loaded === scriptNames.length) {
         cb();
@@ -30,10 +30,10 @@ function requires(scriptNames, cb) {
 }
 
 // Notifications
-requires([], function() {
+requires([], function () {
   function notify(what, body) {
     console.log('notify', what);
-    Notification.requestPermission().then(function(permission) {
+    Notification.requestPermission().then(function (permission) {
       if (permission === 'granted') {
         var notification = new Notification(what, {
           icon: '/static/favicon.ico',
@@ -45,17 +45,17 @@ requires([], function() {
     });
   }
 
-  window.testTribesNotification = function() {
+  window.testTribesNotification = function () {
     notify('Hello world!');
   };
 
-  window.startTribesNotifications = function() {
+  window.startTribesNotifications = function () {
     var msgArr = [];
     var lastMsg = Date.now();
 
     var ws = new ReconnectingWebSocket('ws://' + location.host + '/');
 
-    ws.onmessage = function(msg) {
+    ws.onmessage = function (msg) {
       if (msg.data == 'PING') return console.info('PING!');
       var data = JSON.parse(msg.data);
 
@@ -66,7 +66,7 @@ requires([], function() {
 
       var what =
         msgArr
-          .map(function(x) {
+          .map(function (x) {
             return x.player;
           })
           .join(', ') +
@@ -81,10 +81,10 @@ requires([], function() {
 });
 
 // Clickable rows
-requires([], function() {
-  window.addEventListener('load', function() {
-    Array.prototype.forEach.call(document.getElementsByClassName('clickable-row'), function(x) {
-      x.addEventListener('click', function() {
+requires([], function () {
+  window.addEventListener('load', function () {
+    Array.prototype.forEach.call(document.getElementsByClassName('clickable-row'), function (x) {
+      x.addEventListener('click', function () {
         window.location = x.dataset.href;
       });
     });
@@ -92,7 +92,7 @@ requires([], function() {
 });
 
 // GA
-requires([], function() {
+requires([], function () {
   window.dataLayer = window.dataLayer || [];
   function gtag() {
     dataLayer.push(arguments);
@@ -103,7 +103,7 @@ requires([], function() {
 });
 
 // Navbar handling
-requires([], function() {
+requires([], function () {
   // Navbar and dropdowns
   var toggle = document.getElementsByClassName('navbar-toggle')[0],
     collapse = document.getElementsByClassName('navbar-collapse')[0],
@@ -125,7 +125,7 @@ requires([], function() {
 
   // Add click handling to dropdowns
   for (var i = 0; i < dropdowns.length; i++) {
-    dropdowns[i].addEventListener('click', function() {
+    dropdowns[i].addEventListener('click', function () {
       if (document.body.clientWidth < 768) {
         var open = this.classList.contains('open');
         closeMenus();
@@ -152,7 +152,7 @@ requires([], function() {
 });
 
 // Timechart
-requires(['tc'], function() {
+requires(['tc'], function () {
   var chartElem = document.getElementById('chartdata');
 
   if (chartElem) {
@@ -178,7 +178,7 @@ requires(['tc'], function() {
 });
 
 // Chat
-requires(['zepto', 'socketio'], function() {
+requires(['zepto', 'socketio'], function () {
   var chatElem = document.getElementById('chatdata');
 
   if (chatElem) {
@@ -186,33 +186,28 @@ requires(['zepto', 'socketio'], function() {
 
     var isActive;
 
-    window.onfocus = function() {
+    window.onfocus = function () {
       isActive = true;
     };
 
-    window.onblur = function() {
+    window.onblur = function () {
       isActive = false;
     };
 
     var socket = io();
-    socket.on('connect', function() {
+    socket.on('connect', function () {
       setLoading(false);
     });
 
-    socket.on('chat-message', function(data) {
+    socket.on('chat-message', function (data) {
       if (!data || data.server !== serverId) return;
 
       var shouldScroll = container[0].scrollHeight == container[0].clientHeight + container[0].scrollTop;
 
-      var html =
-        '<div class="chat-item">' +
-        '<span class="chat-user">' +
-        data.user +
-        ':</span>' +
-        '<span class="chat-message">' +
-        data.messageFriendly +
-        '</span>' +
-        '</div>';
+      // Players write these texts, so never use them as HTML.
+      var item = $('<div class="chat-item"></div>');
+      item.append($('<span class="chat-user"></span>').text(data.user + ':'));
+      item.append($('<span class="chat-message"></span>').text(data.messageFriendly));
 
       setLoading(false);
 
@@ -220,7 +215,7 @@ requires(['zepto', 'socketio'], function() {
         notify(data.messageFriendly, 'Said ' + data.user);
       }
 
-      container.append(html);
+      container.append(item);
 
       if (shouldScroll) {
         container.scrollTop(container[0].scrollHeight);
@@ -230,12 +225,12 @@ requires(['zepto', 'socketio'], function() {
     var container = $('#chat-container');
 
     $('#usr').val(localStorage.getItem('name') || '');
-    $('#usr').keyup(function() {
+    $('#usr').keyup(function () {
       localStorage.setItem('name', $(this).val());
     });
 
     $('#notif')[0].checked = JSON.parse(localStorage.getItem('notify') || 'false');
-    $('#notif').click(function() {
+    $('#notif').click(function () {
       localStorage.setItem('notify', $(this)[0].checked);
     });
 
@@ -253,7 +248,7 @@ requires(['zepto', 'socketio'], function() {
 
     container.scrollTop(container[0].scrollHeight);
 
-    $('#chat-form').on('submit', function(e) {
+    $('#chat-form').on('submit', function (e) {
       e.preventDefault();
 
       var usr = $('#usr').val();

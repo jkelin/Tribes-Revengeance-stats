@@ -12,3 +12,4 @@ Stats website for Tribes: Vengeance. Bun, Express, Handlebars, MongoDB, InfluxDB
 - Keep `mongoose` at 7. Newer versions do not connect to MongoDB 3.6, which production uses.
 - Keep `allowEIO3` in `src/socketio.ts`. The published browser extension uses a Socket.IO 2 client.
 - `just audit` must be clean. It ignores one MongoDB driver advisory that only affects `mongodb+srv://`, which `src/db.ts` rejects.
+- `src/masterServer.ts` is written from the public domain Sapphire II cipher. Do not copy code from the GPL decoder in `tribes-vengeance-master-server`.

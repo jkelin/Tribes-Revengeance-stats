@@ -1,9 +1,10 @@
 import axios from 'axios';
 import dgram from 'dgram';
 import http from 'http';
-import https from 'https';
-import net from 'net';
+import { shuffle, uniqBy } from 'lodash';
 import { Server } from './db';
+import { isPublicIp } from './helpers';
+import { fetchServerList, IServerAddress } from './masterServer';
 import { handleTribesServerData } from './tracker';
 import { ITribesServerQueryResponse } from './types';
 import { CronJob } from 'cron';
@@ -11,22 +12,14 @@ import { CronJob } from 'cron';
 const masterClient = axios.create({
   timeout: 5000,
   httpAgent: new http.Agent({ keepAlive: true }),
-  httpsAgent: new https.Agent({ keepAlive: true, rejectUnauthorized: false }),
   responseType: 'text',
 });
-
-const privateAddresses = new net.BlockList();
-privateAddresses.addSubnet('10.0.0.0', 8);
-privateAddresses.addSubnet('127.0.0.0', 8);
-privateAddresses.addSubnet('169.254.0.0', 16);
-privateAddresses.addSubnet('172.16.0.0', 12);
-privateAddresses.addSubnet('192.168.0.0', 16);
 
 const publicIpPromise = masterClient.get('http://ifconfig.me/ip').then((x) => x.data);
 
 const udpSocket = dgram.createSocket('udp4', async (message, remote) => {
   try {
-    const remoteIp = privateAddresses.check(remote.address) ? await publicIpPromise : remote.address;
+    const remoteIp = isPublicIp(remote.address) ? remote.address : await publicIpPromise;
 
     const data = parseTribesServerQueryReponse(remoteIp, remote.port - 1, message.toString('utf-8'));
     if (data && data.hostport) {
@@ -37,27 +30,45 @@ const udpSocket = dgram.createSocket('udp4', async (message, remote) => {
   }
 });
 
+// Bun reports a refused packet here, Node.js does not. Without a listener, one dead server stops all queries.
+udpSocket.on('error', (er) => console.warn('Error in UDP server query', er.message));
+
 udpSocket.bind();
 
-export async function getTribesServersFromMasterServer(): Promise<{ ip: string; port: number }[]> {
-  const resp = await masterClient.get<string>('https://qtracker.com/server_list_details.php?game=tribesvengeance');
-  const lines = resp.data.split('\r\n');
-  const servers = lines
-    .map((item) => {
-      const splat = item.split(':');
-      return {
-        ip: splat[0],
-        port: parseInt(splat[1], 10),
-      };
-    })
-    .filter((s) => s.ip && s.port);
+// The first one is the host that the game itself uses, so it follows changes of its DNS record.
+const masterServers = (process.env.MASTER_SERVERS || 'tribesv.ms15.tribesv.org,master.renwspy.com').split(',');
+const MASTER_SERVER_INTERVAL = 60 * 1000;
 
-  return servers;
+let masterServerList: IServerAddress[] = [];
+let masterServerListTime = 0;
+
+/** Servers from all master servers. Asks them at most once per minute. */
+export async function getTribesServersFromMasterServer(): Promise<IServerAddress[]> {
+  if (Date.now() < masterServerListTime + MASTER_SERVER_INTERVAL) {
+    return masterServerList;
+  }
+
+  masterServerListTime = Date.now();
+
+  const lists = await Promise.all(
+    masterServers.map((host) =>
+      fetchServerList(host.split(':')[0].trim(), Number(host.split(':')[1]) || undefined).catch((er) => {
+        console.warn('Could not read servers from master', host, er.message);
+
+        return [];
+      })
+    )
+  );
+
+  masterServerList = uniqBy(lists.flat(), ({ ip, port }) => ip + ':' + port);
+
+  return masterServerList;
 }
 
+/** Known servers. They answer queries on the port after the game port. */
 export async function getTribesServersFromDb() {
   const servers = await Server.find().select({ ip: 1, port: 1 }).exec();
-  return servers.filter((x) => x.ip && x.port).map((x) => ({ ip: x.ip, port: x.port }));
+  return servers.filter((x) => x.ip && x.port).map((x) => ({ ip: x.ip, port: x.port + 1 }));
 }
 
 export function parseTribesServerQueryReponse(ip: string, port: number, message: string): ITribesServerQueryResponse {
@@ -87,6 +98,11 @@ export function parseTribesServerQueryReponse(ip: string, port: number, message:
       const itemName = splat[0];
       const index = splat[1];
 
+      // The answer can come from anyone. Another index could change the array itself or make it huge.
+      if (!/^[0-9]{1,2}$/.test(index)) {
+        continue;
+      }
+
       if (data.players![index] === undefined) {
         data.players![index] = {};
       }
@@ -97,6 +113,7 @@ export function parseTribesServerQueryReponse(ip: string, port: number, message:
   }
 
   data.ip = ip;
+  data.players = data.players!.filter((x) => x);
 
   return data as ITribesServerQueryResponse;
 }
@@ -107,33 +124,51 @@ export function queryTribesServer(ip: string, port: number) {
   udpSocket.send(message, port, ip);
 }
 
-export async function queryLiveServers() {
-  console.debug('Query live servers');
-  let servers: { ip: string; port: number }[] | undefined;
+const REGISTRATION_ATTEMPTS = 4;
+const REGISTRATION_ATTEMPT_MS = 500;
 
-  try {
-    servers = await getTribesServersFromMasterServer();
-  } catch (er) {
-    console.error('Could not read servers from master', er.message);
+/**
+ * Returns the server with its last data. Queries it first if it is unknown, and returns null if it does not answer.
+ * The address comes from an upload, so anyone can choose it. Only public addresses get packets.
+ */
+export async function findOrRegisterServer(ip: string, port: number) {
+  const id = ip + ':' + port;
+  const findServer = () => Server.where('_id', id).ne('lastdata', null).findOne().exec();
+  const queryPort = Number(port) + 1;
+
+  let server = await findServer();
+
+  if (server || !isPublicIp(ip) || !(queryPort > 1 && queryPort < 65536)) {
+    return server;
   }
 
-  if (!servers) {
+  // UDP can lose packets, so ask more than once.
+  for (let i = 0; i < REGISTRATION_ATTEMPTS && !server; i++) {
+    queryTribesServer(ip, queryPort);
+    await new Promise((resolve) => setTimeout(resolve, REGISTRATION_ATTEMPT_MS));
+    server = await findServer();
+  }
+
+  return server;
+}
+
+export async function queryLiveServers() {
+  console.debug('Query live servers');
+  let servers = await getTribesServersFromMasterServer();
+
+  if (!servers.length) {
     servers = await getTribesServersFromDb();
   }
 
-  if (servers) {
-    console.debug('Query live servers, servers:', servers);
+  console.debug('Query live servers, servers:', servers);
 
-    servers
-      .filter(
-        (server) =>
-          server.ip &&
-          server.port &&
-          parseInt(server.port.toString(), 10) < 65536 &&
-          parseInt(server.port.toString(), 10) > 0
-      )
-      .forEach((server) => queryTribesServer(server.ip, server.port));
-  }
+  // A master server can list any address, so never send packets into our own networks.
+  //
+  // On Bun, a refused packet makes the socket drop the packet after it. A new order each time avoids that
+  // a dead server always hides the same live one.
+  shuffle(servers)
+    .filter((server) => isPublicIp(server.ip) && server.port > 0 && server.port < 65536)
+    .forEach((server) => queryTribesServer(server.ip, server.port));
 }
 
 export function setupQueryLiveServers() {
