@@ -28,6 +28,10 @@ In the future it would be great to migrate onto a database with a strict schema,
 
 `scripts/pull-prod-data.sh` replaces the local data with production data over the tailnet. MongoDB needs `PROD_MONGODB`, the URI of a user that can read the source database.
 
+### Production
+
+`deploy/` holds the setup of the `tribes` server: the app, MongoDB, InfluxDB and Redis in one Docker Compose file, in `/etc/docker/compose/tribes`. `reload.sh` updates the app to the newest image. The data is in the Docker volumes `tribes_mongo` and `tribes_influxdb`.
+
 ### Stat and server tracking
 
 - GameSpy master servers are asked once per minute for the list of server addresses, with the protocol that the game uses (server browsing version 2). Set `MASTER_SERVERS` to a comma-separated list of hosts to change them. The default is `tribesv.ms15.tribesv.org`, the host that the game asks, and `master.renwspy.com`

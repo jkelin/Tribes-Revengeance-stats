@@ -1,0 +1,91 @@
+# Production: the app and its databases on one server. Copied to /etc/docker/compose/tribes on "tribes".
+# Needs .env next to it, see .env.example. Only the reverse proxy on the same server can reach the app,
+# and nothing outside this file can reach the databases, so they have no passwords.
+# The server has 2 GB of memory and no swap, so every service has a limit.
+version: '2.4'
+
+x-defaults: &defaults
+  restart: always
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '3'
+
+services:
+  app:
+    <<: *defaults
+    image: registry.gitlab.com/jkelin/tribes-revengeance-stats:${TAG:?}
+    mem_limit: 512m
+    ports:
+      - '127.0.0.1:5000:5000'
+    environment:
+      PORT: 5000
+      MONGODB: mongodb://mongo/tribes
+      REDIS: redis://redis:6379
+      INFLUXDB_HOST: influxdb
+      INFLUXDB_PORT: 8086
+      INFLUXDB_DATABASE: tribes
+      INFLUXDB_USER: ''
+      INFLUXDB_PASSWORD: ''
+      SENTRY_DSN: ${SENTRY_DSN?}
+      SENTRY_ENVIRONMENT: prod
+      RUN_SERVER_QUERY: 'true'
+      RUN_CHAT_QUERY: 'true'
+    healthcheck:
+      test: ['CMD', 'curl', '-fsS', '-m', '5', 'http://localhost:5000/status.json']
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+    depends_on:
+      mongo:
+        condition: service_healthy
+      influxdb:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mongo:
+    <<: *defaults
+    image: mongo:3.6
+    command: mongod --wiredTigerCacheSizeGB 0.25
+    mem_limit: 512m
+    volumes:
+      - mongo:/data/db
+    healthcheck:
+      test: ['CMD', 'mongo', '--quiet', '--eval', 'quit(db.runCommand({ ping: 1 }).ok ? 0 : 1)']
+      interval: 30s
+      timeout: 10s
+      start_period: 30s
+
+  influxdb:
+    <<: *defaults
+    image: influxdb:1.8
+    mem_limit: 512m
+    environment:
+      INFLUXDB_DB: tribes
+      INFLUXDB_REPORTING_DISABLED: 'true'
+      INFLUXDB_MONITOR_STORE_ENABLED: 'false'
+      INFLUXDB_HTTP_LOG_ENABLED: 'false'
+    volumes:
+      - influxdb:/var/lib/influxdb
+    healthcheck:
+      test: ['CMD', 'influx', '-execute', 'SHOW DATABASES']
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+
+  # Only the chat of the last hours, so it is not saved to disk.
+  redis:
+    <<: *defaults
+    image: redis:6-alpine
+    command: redis-server --save '' --appendonly no
+    mem_limit: 64m
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 30s
+      timeout: 5s
+
+volumes:
+  mongo:
+  influxdb:

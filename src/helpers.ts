@@ -56,7 +56,7 @@ export function getNews() {
   console.info('Fetching news');
 
   return axios
-    .get('https://api.github.com/repos/jkelin/Tribes-Revengeance-stats/commits')
+    .get('https://api.github.com/repos/jkelin/Tribes-Revengeance-stats/commits', { timeout: 5000 })
     .then(({ data }): INews[] => {
       console.info('News resolved');
 
