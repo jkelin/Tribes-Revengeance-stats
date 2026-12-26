@@ -1,6 +1,6 @@
+# Docker restarts the containers itself. With PartOf=docker.service, a stop of Docker would remove them for good.
 [Unit]
 Description=Tribes Stats service with docker compose
-PartOf=docker.service
 After=docker.service
 
 [Service]

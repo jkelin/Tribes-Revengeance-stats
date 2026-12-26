@@ -1,0 +1,31 @@
+# /etc/caddy/Caddyfile, for Caddy 2
+{
+	admin localhost:2019
+	servers {
+		protocols h1 h2
+	}
+}
+
+(headers) {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		-Server
+	}
+}
+
+# Plain HTTP without a redirect, because game servers can upload over it.
+http://stats.tribesrevengeance.net, https://stats.tribesrevengeance.net {
+	import headers
+	@https protocol https
+	header @https Strict-Transport-Security "max-age=86400;"
+	reverse_proxy localhost:5000
+}
+
+http://report.stats.tribesrevengeance.net, http://report.stats.fireant.pw {
+	reverse_proxy localhost:5000
+}
+
+http://tribesv.org, http://stats.fireant.pw {
+	redir https://tribesrevengeance.net 301
+}

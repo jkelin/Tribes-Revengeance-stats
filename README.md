@@ -32,6 +32,22 @@ In the future it would be great to migrate onto a database with a strict schema,
 
 `deploy/` holds the setup of the `tribes` server: the app, MongoDB, InfluxDB and Redis in one Docker Compose file, in `/etc/docker/compose/tribes`. `reload.sh` updates the app to the newest image. The data is in the Docker volumes `tribes_mongo` and `tribes_influxdb`.
 
+`tribes-backup.timer` runs `backup.sh` every night and keeps up to 5 GB in `/var/backups/tribes` on the same server. See the result with `journalctl -u tribes-backup`. To restore a backup, which replaces the current data:
+
+```bash
+cd /var/backups/tribes/<date> && sha256sum -c SHA256SUMS
+docker stop tribes_app_1
+docker run --rm -i --network tribes_default mongo:3.6 mongorestore --host mongo --drop --maintainInsertionOrder --gzip --archive < mongo.archive.gz
+docker exec tribes_influxdb_1 mkdir /tmp/restore
+docker exec -i tribes_influxdb_1 tar -C /tmp/restore -xf - < influx.tar
+docker exec tribes_influxdb_1 influx -execute 'DROP DATABASE tribes'
+docker exec tribes_influxdb_1 influxd restore -portable -db tribes /tmp/restore
+docker exec tribes_influxdb_1 rm -r /tmp/restore
+docker start tribes_app_1
+```
+
+`Caddyfile` and `caddy.service` are for the Caddy 2 reverse proxy. The firewall (`ufw`) allows only SSH with a key, HTTP, HTTPS and Tailscale.
+
 ### Stat and server tracking
 
 - GameSpy master servers are asked once per minute for the list of server addresses, with the protocol that the game uses (server browsing version 2). Set `MASTER_SERVERS` to a comma-separated list of hosts to change them. The default is `tribesv.ms15.tribesv.org`, the host that the game asks, and `master.renwspy.com`

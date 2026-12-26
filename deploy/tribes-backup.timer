@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily backup of the Tribes Stats databases
+
+[Timer]
+OnCalendar=*-*-* 04:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

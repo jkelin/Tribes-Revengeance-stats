@@ -1,0 +1,9 @@
+[Unit]
+Description=Backup of the Tribes Stats databases
+After=docker.service
+
+[Service]
+Type=oneshot
+ExecStart=/etc/docker/compose/tribes/backup.sh
+Nice=10
+IOSchedulingClass=idle
