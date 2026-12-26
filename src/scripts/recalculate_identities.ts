@@ -187,9 +187,9 @@ async function main() {
   );
 
   console.info('Removing old identities');
-  await db.Identity.remove();
+  await db.Identity.deleteMany();
   console.info('Inserting new identities');
-  await db.Identity.collection.insert(docs);
+  await db.Identity.collection.insertMany(docs);
 }
 
 main()

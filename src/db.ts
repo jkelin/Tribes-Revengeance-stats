@@ -1,7 +1,7 @@
 import { FieldType, InfluxDB } from 'influx';
 import mongoose from 'mongoose';
 import { Document } from 'mongoose';
-import redis from 'async-redis';
+import { createClient } from 'redis';
 import { IFullReport, ITribesServerQueryResponse } from './types';
 
 (mongoose as any).Promise = Promise;
@@ -161,11 +161,15 @@ export async function connectMongo() {
     throw new Error('MONGODB or MONGODB_URI env variables not set');
   }
 
+  // The driver for MongoDB 3.6 has an unfixed vulnerability in SRV lookups (GHSA-qmhq-mh7j-xr7c).
+  if (mongoEnv.startsWith('mongodb+srv:')) {
+    throw new Error('mongodb+srv:// is not supported, use mongodb://');
+  }
+
   mongoose.set('debug', true);
 
   console.debug('Connecting to MongoDB');
   const conn = await mongoose.connect(mongoEnv, {
-    useNewUrlParser: true,
     // server: {
     //   socketOptions: {
     //     keepAlive: 1,
@@ -192,24 +196,26 @@ export async function connectMongo() {
   return conn;
 }
 
-export let redisClient: redis.RedisClient | undefined;
-export let redisSubClient: redis.RedisClient | undefined;
+type RedisClient = ReturnType<typeof createClient>;
+
+export let redisClient: RedisClient | undefined;
+export let redisSubClient: RedisClient | undefined;
 
 function createRedisClient(url: string) {
-  return new Promise<redis.RedisClient>((resolve, reject) => {
-    const client = redis.createClient(url);
+  return new Promise<RedisClient>((resolve, reject) => {
+    const client = createClient({ url });
 
     client.on('error', reject);
 
     client.on('error', console.error.bind(console, 'Redis error:'));
 
-    client.on('warning', console.warn.bind(console, 'Redis warning:'));
-
-    client.on('connect', () => resolve(client));
+    client.on('ready', () => resolve(client as RedisClient));
 
     client.on('end', () => {
       console.info('Redis disconnected');
     });
+
+    client.connect().catch(reject);
   });
 }
 

@@ -14,13 +14,19 @@ Tribes Revengeance stats website available at http://stats.tribesrevengeance.net
 
 ![Components](/docs/components.svg)
 
-Uses Node.js, Express, Typescript and Handlebars for views.
+Uses Bun, Express, Typescript and Handlebars for views.
 
 ### Persistence
 
 Primary datastore is MongoDB. Historical population is stored in InfluxDB, this has been migrated from MongoDB because Mongo did not perform adequately. Chat data is stored in Redis without persistance, this is also synchronized into all running instances to enable scaling.
 
 In the future it would be great to migrate onto a database with a strict schema, like PostgreSQL. Choosing MongoDB has been a mistake but migration costs are too high.
+
+### Local development
+
+`docker compose up -d` starts MongoDB (`27018`), InfluxDB (`8086`) and Redis (`6380`) on localhost. Point `.env` at them and use `tribes` as the database name, then run `bun install` and `bun run dev`. `bun run test` uses separate `_test` databases in the same containers.
+
+`scripts/pull-prod-data.sh` replaces the local data with production data over the tailnet. MongoDB needs `PROD_MONGODB`, the URI of a user that can read the source database.
 
 ### Stat and server tracking
 

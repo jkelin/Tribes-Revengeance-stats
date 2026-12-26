@@ -1,4 +1,4 @@
-import { Subject } from 'rxjs/Rx';
+import { Subject } from 'rxjs';
 import { v4 } from 'uuid';
 import { IChatMessage, IChatSay, IPlayerCountChangeMessage } from './types';
 

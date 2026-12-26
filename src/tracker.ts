@@ -27,7 +27,7 @@ export async function handleTribesServerData(data: ITribesServerQueryResponse) {
 
   console.debug('Handling data from', id);
 
-  let server: IServerModel = await Server.where('_id').equals(id).findOne().exec();
+  let server = (await Server.where('_id').equals(id).findOne().exec()) as IServerModel;
 
   if (server === null) {
     server = new Server({
@@ -281,7 +281,7 @@ export async function saveMatchResult(ip: string, port: number, fullReport: IUpl
   const id = ip + ':' + port;
 
   // Server.where({ _id: '45.32.157.166:8777' })
-  const server = await Server.where('_id').equals(id).findOne().exec();
+  const server = (await Server.where('_id').equals(id).findOne().exec())!;
 
   const match = new Match({
     server: id,

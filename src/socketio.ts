@@ -1,12 +1,13 @@
 import { Server } from 'http';
-import SocketIO from 'socket.io';
+import { Server as SocketServer } from 'socket.io';
+import { filter } from 'rxjs';
 import Events from './events';
 import { getServerPlayerCount } from './servers';
 import { emptyDir } from 'fs-extra';
 import { IPlayerCountChangeMessage } from './types';
 
 export function initSocketIO(server: Server) {
-  const io = SocketIO(server, { origins: '*:*' });
+  const io = new SocketServer(server, { cors: { origin: true, credentials: true }, allowEIO3: true });
 
   io.on('connection', async (socket) => {
     socket.on('say', (data) => {
@@ -23,8 +24,8 @@ export function initSocketIO(server: Server) {
     });
   });
 
-  Events.filter((x) => x.type === 'chat-message').subscribe((e) => io.emit(e.type, e.data));
-  Events.filter((x) => x.type === 'player-count-change').subscribe(async (e) => {
+  Events.pipe(filter((x) => x.type === 'chat-message')).subscribe((e) => io.emit(e.type, e.data));
+  Events.pipe(filter((x) => x.type === 'player-count-change')).subscribe(async (e) => {
     const data = e.data as IPlayerCountChangeMessage;
     io.emit(e.type, { ...data, players: data.players.length });
 

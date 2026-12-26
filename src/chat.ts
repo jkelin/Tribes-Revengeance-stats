@@ -1,10 +1,10 @@
 import axios, { AxiosRequestConfig } from 'axios';
-import cheerio from 'cheerio';
 import crypto from 'crypto';
 import http from 'http';
 import https from 'https';
+import { NodeType, parse } from 'node-html-parser';
 import qs from 'qs';
-import { Observable } from 'rxjs';
+import { debounceTime, filter, map, mergeMap } from 'rxjs';
 import url from 'url';
 
 import iconv from 'iconv-lite';
@@ -24,7 +24,6 @@ const axiosInstance = axios.create({
   responseType: 'arraybuffer',
 });
 
-import 'rxjs/operator/debounceTime';
 import { CronJob } from 'cron';
 
 const chatCache: Record<string, IChatMessage[]> = {};
@@ -40,7 +39,7 @@ export async function loadChatCacheFromRedis() {
 
   for (const bucket of uniq(buckets)) {
     console.debug('Reading message cache from redis bucket', bucket);
-    const data = await redisClient!.LRANGE(bucket, 0, 1000);
+    const data = await redisClient!.lRange(bucket, 0, 1000);
 
     for (const item of data) {
       const message: IChatMessage = JSON.parse(item);
@@ -119,9 +118,11 @@ function getServerChat(serverId: string, server: string, username: string, passw
 
   return axiosInstance
     .get((u as any).format())
-    .then((resp) => cheerio.load(iconv.decode(resp.data, 'iso-8859-1')))
-    .then(($) => {
-      const contents = $('table tr:nth-child(2) td:nth-child(2)').contents();
+    .then((resp) => parse(iconv.decode(resp.data, 'iso-8859-1')))
+    .then((page) => {
+      const contents = page
+        .querySelectorAll('table tr:nth-child(2) td:nth-child(2)')
+        .flatMap((cell) => cell.childNodes);
 
       const messages: { user: string; message: string }[] = [];
 
@@ -129,11 +130,11 @@ function getServerChat(serverId: string, server: string, username: string, passw
       for (let i = 0; i < contents.length; i++) {
         const x = contents[i];
 
-        if (x.type !== 'text' || !x.data || !x.data.trim()) {
+        if (x.nodeType !== NodeType.TEXT_NODE || !x.text.trim()) {
           continue;
         }
 
-        const groups = /^>( ([^:]{1,29}):)?(.*)$/.exec(x.data.trim());
+        const groups = /^>( ([^:]{1,29}):)?(.*)$/.exec(x.text.trim());
 
         if (!groups || groups.length < 4) {
           continue;
@@ -213,9 +214,11 @@ async function queryServersForChat() {
 }
 
 export function startQueryingServersForChat() {
-  return new CronJob({
+  return CronJob.from({
     cronTime: '* * * * * *',
-    onTick: queryServersForChat,
+    onTick: async () => {
+      await queryServersForChat();
+    },
     start: true,
     runOnInit: true,
   });
@@ -225,11 +228,7 @@ export function getChatFor(server: string) {
   return (chatCache[server] || []).filter((x) => x.when.getTime() > Date.now() - 2 * 60 * 60 * 1000);
 }
 
-function serverFromId(id: string) {
-  return Observable.fromPromise<IServerModel | null>(Server.findById(id).exec());
-}
-
-Events.filter((x) => x.type === 'received-message').subscribe((newMessage: IEventReceivedMessage) => {
+Events.pipe(filter((x) => x.type === 'received-message')).subscribe((newMessage: IEventReceivedMessage) => {
   let oldCache = chatCache[newMessage.data.server];
 
   if (!oldCache) {
@@ -265,47 +264,51 @@ Events.filter((x) => x.type === 'received-message').subscribe((newMessage: IEven
   }
 });
 
-const sayMessages$ = Events.filter((x) => x.type === 'say')
-  .flatMap((m: IEventSay) =>
-    serverFromId(m.data.server)
-      .filter((x) => !!x)
-      .map((s) => ({
-        user: m.data.usr,
-        message: m.data.message,
-        server: s!.chat.server,
-        username: s!.chat.username,
-        password: s!.chat.password,
-      }))
-  )
-  .publish()
-  .refCount();
+const sayMessages$ = Events.pipe(
+  filter((x) => x.type === 'say'),
+  mergeMap((m: IEventSay) =>
+    Server.findById(m.data.server)
+      .exec()
+      .then((s) => ({ m, s }))
+  ),
+  filter(({ s }) => !!s),
+  map(({ m, s }) => ({
+    user: m.data.usr,
+    message: m.data.message,
+    server: s!.chat.server,
+    username: s!.chat.username,
+    password: s!.chat.password,
+  }))
+);
 
 sayMessages$
-  .debounce(() => Observable.interval(500))
-  .flatMap(({ user, message, server, username, password }) => {
-    const u = url.parse(server, true);
-    u.auth = username + ':' + password;
-    u.pathname = '/ServerAdmin/current_console';
+  .pipe(
+    debounceTime(500),
+    mergeMap(({ user, message, server, username, password }) => {
+      const u = url.parse(server, true);
+      u.auth = username + ':' + password;
+      u.pathname = '/ServerAdmin/current_console';
 
-    // let options = {
-    //     uri: u.format(),
-    //     method: "POST",
-    //     form: {
-    //         SendText: `say ${user}: ${message}`,
-    //         Send: "Send"
-    //     }
-    // };
+      // let options = {
+      //     uri: u.format(),
+      //     method: "POST",
+      //     form: {
+      //         SendText: `say ${user}: ${message}`,
+      //         Send: "Send"
+      //     }
+      // };
 
-    const post = axiosInstance.post(
-      (u as any).format(),
-      qs.stringify({
-        SendText: `say ${user}: ${message}`,
-        Send: 'Send',
-      })
-    );
+      const post = axiosInstance.post(
+        (u as any).format(),
+        qs.stringify({
+          SendText: `say ${user}: ${message}`,
+          Send: 'Send',
+        })
+      );
 
-    return Observable.fromPromise(post.then((x) => x.data));
-  })
+      return post.then((x) => x.data);
+    })
+  )
   .subscribe();
 
 export function publishMessagesToRedis() {
@@ -314,25 +317,24 @@ export function publishMessagesToRedis() {
     const bucket = createRedisBucket(now);
     const data = JSON.stringify(msg.data);
 
-    await redisClient!.lpush(bucket, data);
-    await redisClient!.expireat(bucket, moment(bucket).add(2, 'hours').unix());
+    await redisClient!.lPush(bucket, data);
+    await redisClient!.expireAt(bucket, moment(bucket).add(2, 'hours').unix());
     await redisClient!.publish('chat-message', data);
   }
 
-  const sub1 = Events.filter((x) => x.type === 'chat-message' && x.data.origin === selfEventId).subscribe(handleMsg);
+  const sub1 = Events.pipe(filter((x) => x.type === 'chat-message' && x.data.origin === selfEventId)).subscribe(
+    handleMsg
+  );
 
-  const sub2 = Events.filter(
-    (x) => x.type === 'player-count-change' && x.data.origin === selfEventId
+  const sub2 = Events.pipe(
+    filter((x) => x.type === 'player-count-change' && x.data.origin === selfEventId)
   ).subscribe((msg: IPlayerCountChange) => redisClient!.publish('player-count-change', JSON.stringify(msg.data)));
 
   return [sub1, sub2];
 }
 
 export function subscribeToMessagesFromRedis() {
-  redisSubClient!.subscribe('chat-message');
-  redisSubClient!.subscribe('player-count-change');
-
-  redisSubClient!.on('message', (channel, data) => {
+  redisSubClient!.subscribe(['chat-message', 'player-count-change'], (data, channel) => {
     const message = JSON.parse(data);
 
     if (message.origin === selfEventId) {
@@ -349,6 +351,6 @@ export function subscribeToMessagesFromRedis() {
   });
 
   return () => {
-    redisSubClient?.UNSUBSCRIBE('chat-message', 'player-count-change');
+    redisSubClient?.unsubscribe(['chat-message', 'player-count-change']);
   };
 }

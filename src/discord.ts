@@ -1,6 +1,7 @@
 import Axios from 'axios';
 import * as Discord from 'discord.js';
 import * as https from 'https';
+import { filter } from 'rxjs';
 import Events, { IEventChatMessage, selfEventId } from './events';
 
 const webhookId = process.env.DISCORD_WEBHOOK_ID;
@@ -14,11 +15,17 @@ const serverId = process.env.DISCORD_SERVER_ID || '45.32.157.166:8777';
 const RUN_DISCORD = process.env.RUN_DISCORD === 'true';
 
 async function readDiscord(discordToken: string) {
-  const client = new Discord.Client();
+  const client = new Discord.Client({
+    intents: [
+      Discord.GatewayIntentBits.Guilds,
+      Discord.GatewayIntentBits.GuildMessages,
+      Discord.GatewayIntentBits.MessageContent,
+    ],
+  });
   client.listenerCount = () => 0;
   await client.login(discordToken);
 
-  client.on('message', (message) => {
+  client.on('messageCreate', (message) => {
     if (message.channel.id === channelId && !message.author.bot) {
       Events.next({
         type: 'say',
@@ -38,7 +45,7 @@ export async function setupDiscord() {
       httpsAgent: new https.Agent({ keepAlive: true }),
     });
 
-    Events.filter((x) => x.type === 'chat-message' && x.data.origin === selfEventId).subscribe(
+    Events.pipe(filter((x) => x.type === 'chat-message' && x.data.origin === selfEventId)).subscribe(
       (e: IEventChatMessage) => {
         console.debug('Posting chat-message to discord', e);
         if (e.data && e.data.user && e.data.messageFriendly) {

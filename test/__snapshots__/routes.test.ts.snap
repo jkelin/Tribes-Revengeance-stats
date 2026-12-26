@@ -1,0 +1,2301 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`page: home 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <link rel="preload" href="/static/flags32.png" as="image">
+<div class="col-lg-2 sidebar visible-lg-block">
+  <ul class="nav nav-sidebar">
+    <li class="active"><a href="#overview">Overview <span class="sr-only">(current)</span></a></li>
+    <li><a href="#servers">Servers online</a></li>
+    <li><a href="#kills">Greatest killers</a></li>
+    <li><a href="#time">Most addicted</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#news">Code changes</a></li>
+  </ul>
+</div>
+<div class="col-lg-10 col-lg-offset-2 main">
+  <a href="https://openspy.net/server-list/tribesv">Server List - OpenSpy</a>
+  <h2 id="kills">Greatest killers</h2>
+  <table class="table table-bordered playertable table-hover">
+  	<thead>
+  		<tr>
+  			<th data-sort-method='numeric' class="hidden-xs">#</th>
+  			<th>Name</th>
+  			<th data-sort-method='numeric'>Kills</th>
+  			<th class="hidden-xs"data-sort-method='numeric'>Deaths</th>
+  			<th class="hidden-xs" data-sort-method='numeric'>Kills per minute</th>
+  			<th data-sort-method='numeric'>Style</th>
+  			<th class="hidden-xs" data-sort-method='numeric'>Flag captures</th>
+  			<th data-sort-method='numeric'><span class="hidden-xs">Total </span>Score</th>
+  			<th class="hidden-xs">Time played</th>
+  			<th class="hidden-xs" data-sort-method='date'>Last seen</th>
+  		</tr>
+  	</thead>
+  	<tbody>
+  		<tr>
+  			<td class="hidden-xs">1</td>
+  			<td><a href="/player/nw%C2%B0Alpha">nw°Alpha</a></td>
+  			<td>50</td>
+  			<td class="hidden-xs">25</td>
+  			<td class="hidden-xs">0.08</td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+            12
+        </td>
+  			<td>100</td>
+  			<td class="hidden-xs">10 hours</td>
+  			<td class="hidden-xs">3 days ago</td>
+  		</tr>
+  		<tr>
+  			<td class="hidden-xs">2</td>
+  			<td><a href="/player/Bravo%25">Bravo%</a></td>
+  			<td>40</td>
+  			<td class="hidden-xs">25</td>
+  			<td class="hidden-xs">0.44</td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+            1
+        </td>
+  			<td>100</td>
+  			<td class="hidden-xs">2 hours</td>
+  			<td class="hidden-xs">5 days ago</td>
+  		</tr>
+  		<tr>
+  			<td class="hidden-xs">3</td>
+  			<td><a href="/player/Alpha">Alpha</a></td>
+  			<td>5</td>
+  			<td class="hidden-xs">25</td>
+  			<td class="hidden-xs">0.04</td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+            0
+        </td>
+  			<td>100</td>
+  			<td class="hidden-xs">2 hours</td>
+  			<td class="hidden-xs">4 days ago</td>
+  		</tr>
+  		<tr>
+  			<td class="hidden-xs">4</td>
+  			<td><a href="/player/Charlie">Charlie</a></td>
+  			<td></td>
+  			<td class="hidden-xs"></td>
+  			<td class="hidden-xs"></td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+        </td>
+  			<td>1</td>
+  			<td class="hidden-xs">1 hours</td>
+  			<td class="hidden-xs">6 days ago</td>
+  		</tr>
+  	</tbody>
+  </table>
+  <h2 id="time">Most addicted</h2>
+  <table class="table table-bordered playertable table-hover">
+  	<thead>
+  		<tr>
+  			<th data-sort-method='numeric' class="hidden-xs">#</th>
+  			<th>Name</th>
+  			<th data-sort-method='numeric'>Kills</th>
+  			<th class="hidden-xs"data-sort-method='numeric'>Deaths</th>
+  			<th class="hidden-xs" data-sort-method='numeric'>Kills per minute</th>
+  			<th data-sort-method='numeric'>Style</th>
+  			<th class="hidden-xs" data-sort-method='numeric'>Flag captures</th>
+  			<th data-sort-method='numeric'><span class="hidden-xs">Total </span>Score</th>
+  			<th class="hidden-xs">Time played</th>
+  			<th class="hidden-xs" data-sort-method='date'>Last seen</th>
+  		</tr>
+  	</thead>
+  	<tbody>
+  		<tr>
+  			<td class="hidden-xs">1</td>
+  			<td><a href="/player/nw%C2%B0Alpha">nw°Alpha</a></td>
+  			<td>50</td>
+  			<td class="hidden-xs">25</td>
+  			<td class="hidden-xs">0.08</td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+            12
+        </td>
+  			<td>100</td>
+  			<td class="hidden-xs">10 hours</td>
+  			<td class="hidden-xs">3 days ago</td>
+  		</tr>
+  		<tr>
+  			<td class="hidden-xs">2</td>
+  			<td><a href="/player/Alpha">Alpha</a></td>
+  			<td>5</td>
+  			<td class="hidden-xs">25</td>
+  			<td class="hidden-xs">0.04</td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+            0
+        </td>
+  			<td>100</td>
+  			<td class="hidden-xs">2 hours</td>
+  			<td class="hidden-xs">4 days ago</td>
+  		</tr>
+  		<tr>
+  			<td class="hidden-xs">3</td>
+  			<td><a href="/player/Bravo%25">Bravo%</a></td>
+  			<td>40</td>
+  			<td class="hidden-xs">25</td>
+  			<td class="hidden-xs">0.44</td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+            1
+        </td>
+  			<td>100</td>
+  			<td class="hidden-xs">2 hours</td>
+  			<td class="hidden-xs">5 days ago</td>
+  		</tr>
+  		<tr>
+  			<td class="hidden-xs">4</td>
+  			<td><a href="/player/Charlie">Charlie</a></td>
+  			<td></td>
+  			<td class="hidden-xs"></td>
+  			<td class="hidden-xs"></td>
+  			<td>30</td>
+  			<td class="hidden-xs">
+        </td>
+  			<td>1</td>
+  			<td class="hidden-xs">1 hours</td>
+  			<td class="hidden-xs">6 days ago</td>
+  		</tr>
+  	</tbody>
+  </table>
+  <h2 id="about">About</h2>
+  <p>
+    <a href="http://tribesrevengeance.net">Tribes Revengeance</a> stats page. <br>
+    Made by Fireant with the help of Cobra and HighDive. <br>
+    Source code available on <a href="https://github.com/jkelin/Tribes-Revengeance-stats">GitHub</a>.
+  </p>
+  <h2 id="news">
+</div>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: extension 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <div class="page-header">
+  <h1>Tribes Vengeance Ticker</h1>
+  <p>Ticker is a browser extension that shows you number of players currently online. Never miss a match again.</p>
+</div>
+<div class="row">
+  <div class="col-sm-6" style="margin-bottom: 20px">
+    <a class="btn btn-lg btn-default btn-block" href="https://chrome.google.com/webstore/detail/kohelpjfigclbhokfllmhobaflkfpkcc" target="_blank">
+      <img src="/static/images/chrome.svg" alt="Chrome" width="250" height="250" style="margin: auto; margin-bottom: 30px; display: block;">
+      Ticker for Google Chrome
+    </a>
+  </div>
+  <div class="col-sm-6" style="margin-bottom: 20px">
+    <a class="btn btn-lg btn-default btn-block" href="https://addons.mozilla.org/en-US/firefox/addon/tribes-vengeance-ticker/" target="_blank">
+      <img src="/static/images/firefox.svg" alt="Firefox" width="250" height="250" style="margin: auto; margin-bottom: 30px; display: block;">
+      Ticker for Mozilla Firefox
+    </a>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: ticker 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <div class="main">
+    <p>This page allows you to receive notifications whenever someone joins any Tribes server (when you have this page open).</p>
+    <button class="btn btn-primary" onclick="window.testTribesNotification()">Test!</button>
+    <script>window.startTribesNotifications(); window.testTribesNotification();</script>
+</div>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: servers 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+                    <br>
+                    <div class="alert alert-warning alert-dismissible" role="alert">
+                        2 servers total
+                    </div>
+            <table class="table table-bordered servertable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Time online</th>
+            <th>Last seen</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><a href="/server/10.1.2.3%3A7777">Test Arena</a> <small class="f32 fireflag">
+	<span class="flag us" title="United States of America"></span>
+</small></td>
+            <td>10.1.2.3:7777</td>
+            <td>1 day 1 hours and 1 minutes</td>
+            <td>a few seconds ago</td>
+        </tr>
+        <tr>
+            <td><a href="/server/10.1.2.4%3A7777">Old Arena</a> <small class="f32 fireflag">
+	<span class="flag cz" title="Czech Republic"></span>
+</small></td>
+            <td>10.1.2.4:7777</td>
+            <td>5 minutes</td>
+            <td>3 days ago</td>
+        </tr>
+    </tbody>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: server offline 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2>Old Arena <small>10.1.2.4:7777</small></h2>
+<h4 style="color:#AA0000">Offline</h4>
+<table class="table table-bordered">
+  <tr>
+    <td>Admin name</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Admin email</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Time online</td>
+    <td>5 minutes</td>
+  </tr>
+  <tr>
+    <td>Max players</td>
+    <td></td>
+  </tr>
+  <tr>
+    <td>Last seen</td>
+    <td>3 days ago</td>
+  </tr>
+  <tr>
+    <td>Last full report</td>
+    <td>Never (<a href="https://github.com/jkelin/TribesVengeanceServerStatus">server side mod</a> is not installed)
+    </td>
+  </tr>
+</table>
+<br>
+<div class="hidden-xs">
+  <h3>Number of players online in last 2 days</h3>
+  <a href="?days=2">2 Days</a> |
+  <a href="?days=5">5 Days</a> |
+  <a href="?days=7">7 Days</a>
+  <span id="chartdata" style="display:none">{}</span>
+  <span id="chatdata" style="display:none">[]</span>
+  <span id="serverid" style="display:none">"10.1.2.4:7777"</span>
+  <div id="chart_div" style="width: 900px; height: 400px;margin-left:auto;margin-right:auto"></div>
+  <br>
+  <br>
+</div>
+<br>
+<div>
+  <h3>1 matches</h3>
+  <nav aria-label="Page navigation">
+      <ul class="pagination">
+          <li class="disabled">
+              <a href="?page=1&sort=" aria-label="First">
+                  1
+              </a>
+          </li>
+          <li class="disabled">
+              <a  aria-label="prev">
+                  &laquo;
+              </a>
+          </li>
+          <li class="active">
+              <a href="?page=1&sort=">
+                  1 <span class="sr-only">(current)
+              </a>
+          </li>
+          <li class="disabled">
+              <a  aria-label="Next">
+                  &raquo;
+              </a>
+          </li>
+          <li class="disabled">
+              <a href="?page=1&sort=" aria-label="Last">
+                  1
+              </a>
+          </li>
+      </ul>
+  </nav>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th><a href="?page=1&sort=time">Time</a></th>
+        <th>Map</th>
+        <th class="hidden-xs">Mode</th>
+        <th><a href="?page=1&sort=players">Players</a></th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="clickable-row" id="5e0000000000000000000037" data-href="/matches/5e0000000000000000000037">
+        <td><a href="/matches/5e0000000000000000000037">2020-01-01 12:06</a></td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td>
+          <strong class="team-Imperial">3</strong>
+          /
+          <strong class="team-Phoenix">1</strong>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <nav aria-label="Page navigation">
+      <ul class="pagination">
+          <li class="disabled">
+              <a href="?page=1&sort=" aria-label="First">
+                  1
+              </a>
+          </li>
+          <li class="disabled">
+              <a  aria-label="prev">
+                  &laquo;
+              </a>
+          </li>
+          <li class="active">
+              <a href="?page=1&sort=">
+                  1 <span class="sr-only">(current)
+              </a>
+          </li>
+          <li class="disabled">
+              <a  aria-label="Next">
+                  &raquo;
+              </a>
+          </li>
+          <li class="disabled">
+              <a href="?page=1&sort=" aria-label="Last">
+                  1
+              </a>
+          </li>
+      </ul>
+  </nav></div>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: players 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+                    <br>
+                    <div class="alert alert-warning alert-dismissible" role="alert">
+                        4 aliases total
+                    </div>
+            <table class="table table-bordered playertable table-hover">
+	<thead>
+		<tr>
+			<th data-sort-method='numeric' class="hidden-xs">#</th>
+			<th>Name</th>
+			<th data-sort-method='numeric'>Kills</th>
+			<th class="hidden-xs"data-sort-method='numeric'>Deaths</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Kills per minute</th>
+			<th data-sort-method='numeric'>Style</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Flag captures</th>
+			<th data-sort-method='numeric'><span class="hidden-xs">Total </span>Score</th>
+			<th class="hidden-xs">Time played</th>
+			<th class="hidden-xs" data-sort-method='date'>Last seen</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class="hidden-xs">1</td>
+			<td><a href="/player/nw%C2%B0Alpha">nw°Alpha</a></td>
+			<td>50</td>
+			<td class="hidden-xs">25</td>
+			<td class="hidden-xs">0.08</td>
+			<td>30</td>
+			<td class="hidden-xs">
+          12
+      </td>
+			<td>100</td>
+			<td class="hidden-xs">10 hours</td>
+			<td class="hidden-xs">3 days ago</td>
+		</tr>
+		<tr>
+			<td class="hidden-xs">2</td>
+			<td><a href="/player/Alpha">Alpha</a></td>
+			<td>5</td>
+			<td class="hidden-xs">25</td>
+			<td class="hidden-xs">0.04</td>
+			<td>30</td>
+			<td class="hidden-xs">
+          0
+      </td>
+			<td>100</td>
+			<td class="hidden-xs">2 hours</td>
+			<td class="hidden-xs">4 days ago</td>
+		</tr>
+		<tr>
+			<td class="hidden-xs">3</td>
+			<td><a href="/player/Bravo%25">Bravo%</a></td>
+			<td>40</td>
+			<td class="hidden-xs">25</td>
+			<td class="hidden-xs">0.44</td>
+			<td>30</td>
+			<td class="hidden-xs">
+          1
+      </td>
+			<td>100</td>
+			<td class="hidden-xs">2 hours</td>
+			<td class="hidden-xs">5 days ago</td>
+		</tr>
+		<tr>
+			<td class="hidden-xs">4</td>
+			<td><a href="/player/Charlie">Charlie</a></td>
+			<td></td>
+			<td class="hidden-xs"></td>
+			<td class="hidden-xs"></td>
+			<td>30</td>
+			<td class="hidden-xs">
+      </td>
+			<td>1</td>
+			<td class="hidden-xs">1 hours</td>
+			<td class="hidden-xs">6 days ago</td>
+		</tr>
+	</tbody>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: player 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2>
+  nw°Alpha
+  (<a href="/persona/alpha">alpha</a>)
+</h2>
+<h4>
+  Related tribals:
+  <a href="/persona/delta">delta</a>
+</h4>
+<table class="table table-striped">
+  <tr>
+    <td>Total score</td>
+    <td>100</td>
+  </tr>
+  <tr>
+    <td>Kills</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td>Deaths</td>
+    <td>25</td>
+  </tr>
+  <tr>
+    <td>Offense</td>
+    <td>10</td>
+  </tr>
+  <tr>
+    <td>Defense</td>
+    <td>20</td>
+  </tr>
+  <tr>
+    <td>Style</td>
+    <td>30</td>
+  </tr>
+  <tr>
+    <td>Time played</td>
+    <td>10 hours (10 hours and 0 minutes)</td>
+  </tr>
+  <tr>
+    <td>Last seen</td>
+    <td>3 days ago</td>
+  </tr>
+</table>
+<br>
+<div>
+  <h3>55 matches</h3>
+  <nav aria-label="Page navigation">
+      <ul class="pagination">
+          <li class="disabled">
+              <a href="?page=1&sort=" aria-label="First">
+                  1
+              </a>
+          </li>
+          <li class="disabled">
+              <a  aria-label="prev">
+                  &laquo;
+              </a>
+          </li>
+          <li class="active">
+              <a href="?page=1&sort=">
+                  1 <span class="sr-only">(current)
+              </a>
+          </li>
+          <li >
+              <a href="?page=2&sort=" aria-label="Next">
+                  &raquo;
+              </a>
+          </li>
+          <li >
+              <a href="?page=6&sort=" aria-label="Last">
+                  6
+              </a>
+          </li>
+      </ul>
+  </nav>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th><a href="?page=1&sort=time">Time</a></th>
+        <th class="hidden-xs">Server</th>
+        <th>Map</th>
+        <th class="hidden-xs">Mode</th>
+        <th><a href="?page=1&sort=players">Players</a></th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="clickable-row" id="5e0000000000000000000001" data-href="/matches/5e0000000000000000000001">
+        <td><a href="/matches/5e0000000000000000000001">2020-01-01 13:00</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000002" data-href="/matches/5e0000000000000000000002">
+        <td><a href="/matches/5e0000000000000000000002">2020-01-01 12:59</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000003" data-href="/matches/5e0000000000000000000003">
+        <td><a href="/matches/5e0000000000000000000003">2020-01-01 12:58</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000004" data-href="/matches/5e0000000000000000000004">
+        <td><a href="/matches/5e0000000000000000000004">2020-01-01 12:57</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000005" data-href="/matches/5e0000000000000000000005">
+        <td><a href="/matches/5e0000000000000000000005">2020-01-01 12:56</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000006" data-href="/matches/5e0000000000000000000006">
+        <td><a href="/matches/5e0000000000000000000006">2020-01-01 12:55</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000007" data-href="/matches/5e0000000000000000000007">
+        <td><a href="/matches/5e0000000000000000000007">2020-01-01 12:54</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000008" data-href="/matches/5e0000000000000000000008">
+        <td><a href="/matches/5e0000000000000000000008">2020-01-01 12:53</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000009" data-href="/matches/5e0000000000000000000009">
+        <td><a href="/matches/5e0000000000000000000009">2020-01-01 12:52</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e000000000000000000000a" data-href="/matches/5e000000000000000000000a">
+        <td><a href="/matches/5e000000000000000000000a">2020-01-01 12:51</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<br>
+<h3>Aggregated stats</h3>
+<table class="table table-striped">
+  <tr>
+    <td>Flag captures</td>
+    <td>12</td>
+  </tr>
+  <tr>
+    <td>Highest speed</td>
+    <td>250</td>
+  </tr>
+  <tr>
+    <td>MAs (mid-airs)</td>
+    <td>3</td>
+  </tr>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: player without stats 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2>
+  Charlie
+  (<a href="/persona/charlie">charlie</a>)
+</h2>
+<h4>
+  Related tribals:
+  <a href="/persona/alpha">alpha</a>
+  <span style="display: inline-block; margin-left: -4px; margin-right: 5px">,</span>
+  <a href="/persona/delta">delta</a>
+</h4>
+<table class="table table-striped">
+  <tr>
+    <td>Total score</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>Kills</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>Deaths</td>
+    <td>0</td>
+  </tr>
+  <tr>
+    <td>Offense</td>
+    <td>10</td>
+  </tr>
+  <tr>
+    <td>Defense</td>
+    <td>20</td>
+  </tr>
+  <tr>
+    <td>Style</td>
+    <td>30</td>
+  </tr>
+  <tr>
+    <td>Time played</td>
+    <td>1 hours (1 hours and 1 minutes)</td>
+  </tr>
+  <tr>
+    <td>Last seen</td>
+    <td>6 days ago</td>
+  </tr>
+</table>
+<br>
+<br>
+<h3>Aggregated stats</h3>
+<table class="table table-striped">
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: personas 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+                    <br>
+                    <div class="alert alert-warning alert-dismissible" role="alert">
+                        2 tribals total. Only tribals with aggregate play time of 60 minutes and 100 score are shown.
+                    </div>
+            <table class="table table-bordered playertable table-hover">
+	<thead>
+		<tr>
+			<th data-sort-method='numeric' class="hidden-xs">#</th>
+			<th>Name</th>
+			<th data-sort-method='numeric'>Kills</th>
+			<th class="hidden-xs"data-sort-method='numeric'>Deaths</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Kills per minute</th>
+			<th data-sort-method='numeric'>Style</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Flag captures</th>
+			<th data-sort-method='numeric'><span class="hidden-xs">Total </span>Score</th>
+			<th class="hidden-xs">Time played</th>
+			<th class="hidden-xs" data-sort-method='date'>Last seen</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class="hidden-xs">1</td>
+			<td><a href="/persona/alpha">alpha</a></td>
+			<td>55</td>
+			<td class="hidden-xs">50</td>
+			<td class="hidden-xs">0.08</td>
+			<td>60</td>
+			<td class="hidden-xs">
+          12
+      </td>
+			<td>200</td>
+			<td class="hidden-xs">12 hours</td>
+			<td class="hidden-xs">3 days ago</td>
+		</tr>
+		<tr>
+			<td class="hidden-xs">2</td>
+			<td><a href="/persona/bravo">bravo</a></td>
+			<td>40</td>
+			<td class="hidden-xs">25</td>
+			<td class="hidden-xs">0.44</td>
+			<td>30</td>
+			<td class="hidden-xs">
+          1
+      </td>
+			<td>100</td>
+			<td class="hidden-xs">2 hours</td>
+			<td class="hidden-xs">5 days ago</td>
+		</tr>
+	</tbody>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: persona 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2>alpha</h2>
+<h4>
+  Aliases:
+  <a href="/player/nw%C2%B0Alpha">nw°Alpha</a>
+  <span style="display: inline-block; margin-left: -4px; margin-right: 5px">,</span>
+  <a href="/player/Alpha">Alpha</a>
+</h4>
+<h4>
+  Related tribals:
+  <a href="/persona/delta">delta</a>
+</h4>
+<table class="table table-striped">
+  <tr>
+    <td>Total score</td>
+    <td>200</td>
+  </tr>
+  <tr>
+    <td>Kills</td>
+    <td>55</td>
+  </tr>
+  <tr>
+    <td>Deaths</td>
+    <td>50</td>
+  </tr>
+  <tr>
+    <td>Offense</td>
+    <td>20</td>
+  </tr>
+  <tr>
+    <td>Defense</td>
+    <td>40</td>
+  </tr>
+  <tr>
+    <td>Style</td>
+    <td>60</td>
+  </tr>
+  <tr>
+    <td>Time played</td>
+    <td>12 hours (12 hours and 0 minutes)</td>
+  </tr>
+</table>
+<br>
+<div>
+  <h3>55 matches</h3>
+  <nav aria-label="Page navigation">
+      <ul class="pagination">
+          <li class="disabled">
+              <a href="?page=1&sort=" aria-label="First">
+                  1
+              </a>
+          </li>
+          <li class="disabled">
+              <a  aria-label="prev">
+                  &laquo;
+              </a>
+          </li>
+          <li class="active">
+              <a href="?page=1&sort=">
+                  1 <span class="sr-only">(current)
+              </a>
+          </li>
+          <li >
+              <a href="?page=2&sort=" aria-label="Next">
+                  &raquo;
+              </a>
+          </li>
+          <li >
+              <a href="?page=6&sort=" aria-label="Last">
+                  6
+              </a>
+          </li>
+      </ul>
+  </nav>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <tr>
+        <th><a href="?page=1&sort=time">Time</a></th>
+        <th class="hidden-xs">Server</th>
+        <th>Map</th>
+        <th class="hidden-xs">Mode</th>
+        <th><a href="?page=1&sort=players">Players</a></th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="clickable-row" id="5e0000000000000000000001" data-href="/matches/5e0000000000000000000001">
+        <td><a href="/matches/5e0000000000000000000001">2020-01-01 13:00</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000002" data-href="/matches/5e0000000000000000000002">
+        <td><a href="/matches/5e0000000000000000000002">2020-01-01 12:59</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000003" data-href="/matches/5e0000000000000000000003">
+        <td><a href="/matches/5e0000000000000000000003">2020-01-01 12:58</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000004" data-href="/matches/5e0000000000000000000004">
+        <td><a href="/matches/5e0000000000000000000004">2020-01-01 12:57</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000005" data-href="/matches/5e0000000000000000000005">
+        <td><a href="/matches/5e0000000000000000000005">2020-01-01 12:56</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000006" data-href="/matches/5e0000000000000000000006">
+        <td><a href="/matches/5e0000000000000000000006">2020-01-01 12:55</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000007" data-href="/matches/5e0000000000000000000007">
+        <td><a href="/matches/5e0000000000000000000007">2020-01-01 12:54</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000008" data-href="/matches/5e0000000000000000000008">
+        <td><a href="/matches/5e0000000000000000000008">2020-01-01 12:53</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e0000000000000000000009" data-href="/matches/5e0000000000000000000009">
+        <td><a href="/matches/5e0000000000000000000009">2020-01-01 12:52</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+      <tr class="clickable-row" id="5e000000000000000000000a" data-href="/matches/5e000000000000000000000a">
+        <td><a href="/matches/5e000000000000000000000a">2020-01-01 12:51</a></td>
+        <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+        <td>Feigned Beliefs (VM)</td>
+        <td class="hidden-xs">CTF</td>
+        <td>2</td>
+        <td style="display: flex; border-left: 0; border-right: 0; border-bottom: 0">
+          <div style="flex-grow: 1">
+            <strong>30</strong>
+          </div>
+          <div>
+            <strong class="team-Imperial">3</strong>
+            /
+            <strong class="team-Phoenix">1</strong>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<br>
+<h3>Aggregated stats</h3>
+<table class="table table-striped">
+  <tr>
+    <td>Flag captures</td>
+    <td>12</td>
+  </tr>
+  <tr>
+    <td>Highest speed</td>
+    <td>250</td>
+  </tr>
+  <tr>
+    <td>MAs (mid-airs)</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>minutesonline</td>
+    <td>720</td>
+  </tr>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: matches 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2 id="servers">55 matches</h2>
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        <li class="disabled">
+            <a href="?page=1&sort=" aria-label="First">
+                1
+            </a>
+        </li>
+        <li class="disabled">
+            <a  aria-label="prev">
+                &laquo;
+            </a>
+        </li>
+        <li class="active">
+            <a href="?page=1&sort=">
+                1 <span class="sr-only">(current)
+            </a>
+        </li>
+        <li >
+            <a href="?page=2&sort=" aria-label="Next">
+                &raquo;
+            </a>
+        </li>
+        <li >
+            <a href="?page=2&sort=" aria-label="Last">
+                2
+            </a>
+        </li>
+    </ul>
+</nav>
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th><a href="?page=1&sort=time">Time</a></th>
+      <th class="hidden-xs">Server</th>
+      <th>Map</th>
+      <th class="hidden-xs">Mode</th>
+      <th><a href="?page=1&sort=players">Players</a></th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="clickable-row" id="5e0000000000000000000001" data-href="/matches/5e0000000000000000000001">
+      <td><a href="/matches/5e0000000000000000000001">2020-01-01 13:00</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000002" data-href="/matches/5e0000000000000000000002">
+      <td><a href="/matches/5e0000000000000000000002">2020-01-01 12:59</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000003" data-href="/matches/5e0000000000000000000003">
+      <td><a href="/matches/5e0000000000000000000003">2020-01-01 12:58</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000004" data-href="/matches/5e0000000000000000000004">
+      <td><a href="/matches/5e0000000000000000000004">2020-01-01 12:57</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000005" data-href="/matches/5e0000000000000000000005">
+      <td><a href="/matches/5e0000000000000000000005">2020-01-01 12:56</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000006" data-href="/matches/5e0000000000000000000006">
+      <td><a href="/matches/5e0000000000000000000006">2020-01-01 12:55</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000007" data-href="/matches/5e0000000000000000000007">
+      <td><a href="/matches/5e0000000000000000000007">2020-01-01 12:54</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000008" data-href="/matches/5e0000000000000000000008">
+      <td><a href="/matches/5e0000000000000000000008">2020-01-01 12:53</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000009" data-href="/matches/5e0000000000000000000009">
+      <td><a href="/matches/5e0000000000000000000009">2020-01-01 12:52</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000000a" data-href="/matches/5e000000000000000000000a">
+      <td><a href="/matches/5e000000000000000000000a">2020-01-01 12:51</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000000b" data-href="/matches/5e000000000000000000000b">
+      <td><a href="/matches/5e000000000000000000000b">2020-01-01 12:50</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000000c" data-href="/matches/5e000000000000000000000c">
+      <td><a href="/matches/5e000000000000000000000c">2020-01-01 12:49</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000000d" data-href="/matches/5e000000000000000000000d">
+      <td><a href="/matches/5e000000000000000000000d">2020-01-01 12:48</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000000e" data-href="/matches/5e000000000000000000000e">
+      <td><a href="/matches/5e000000000000000000000e">2020-01-01 12:47</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000000f" data-href="/matches/5e000000000000000000000f">
+      <td><a href="/matches/5e000000000000000000000f">2020-01-01 12:46</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000010" data-href="/matches/5e0000000000000000000010">
+      <td><a href="/matches/5e0000000000000000000010">2020-01-01 12:45</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000011" data-href="/matches/5e0000000000000000000011">
+      <td><a href="/matches/5e0000000000000000000011">2020-01-01 12:44</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000012" data-href="/matches/5e0000000000000000000012">
+      <td><a href="/matches/5e0000000000000000000012">2020-01-01 12:43</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000013" data-href="/matches/5e0000000000000000000013">
+      <td><a href="/matches/5e0000000000000000000013">2020-01-01 12:42</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000014" data-href="/matches/5e0000000000000000000014">
+      <td><a href="/matches/5e0000000000000000000014">2020-01-01 12:41</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000015" data-href="/matches/5e0000000000000000000015">
+      <td><a href="/matches/5e0000000000000000000015">2020-01-01 12:40</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000016" data-href="/matches/5e0000000000000000000016">
+      <td><a href="/matches/5e0000000000000000000016">2020-01-01 12:39</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000017" data-href="/matches/5e0000000000000000000017">
+      <td><a href="/matches/5e0000000000000000000017">2020-01-01 12:38</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000018" data-href="/matches/5e0000000000000000000018">
+      <td><a href="/matches/5e0000000000000000000018">2020-01-01 12:37</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000019" data-href="/matches/5e0000000000000000000019">
+      <td><a href="/matches/5e0000000000000000000019">2020-01-01 12:36</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000001a" data-href="/matches/5e000000000000000000001a">
+      <td><a href="/matches/5e000000000000000000001a">2020-01-01 12:35</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000001b" data-href="/matches/5e000000000000000000001b">
+      <td><a href="/matches/5e000000000000000000001b">2020-01-01 12:34</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000001c" data-href="/matches/5e000000000000000000001c">
+      <td><a href="/matches/5e000000000000000000001c">2020-01-01 12:33</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000001d" data-href="/matches/5e000000000000000000001d">
+      <td><a href="/matches/5e000000000000000000001d">2020-01-01 12:32</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000001e" data-href="/matches/5e000000000000000000001e">
+      <td><a href="/matches/5e000000000000000000001e">2020-01-01 12:31</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000001f" data-href="/matches/5e000000000000000000001f">
+      <td><a href="/matches/5e000000000000000000001f">2020-01-01 12:30</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000020" data-href="/matches/5e0000000000000000000020">
+      <td><a href="/matches/5e0000000000000000000020">2020-01-01 12:29</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000021" data-href="/matches/5e0000000000000000000021">
+      <td><a href="/matches/5e0000000000000000000021">2020-01-01 12:28</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000022" data-href="/matches/5e0000000000000000000022">
+      <td><a href="/matches/5e0000000000000000000022">2020-01-01 12:27</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000023" data-href="/matches/5e0000000000000000000023">
+      <td><a href="/matches/5e0000000000000000000023">2020-01-01 12:26</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000024" data-href="/matches/5e0000000000000000000024">
+      <td><a href="/matches/5e0000000000000000000024">2020-01-01 12:25</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000025" data-href="/matches/5e0000000000000000000025">
+      <td><a href="/matches/5e0000000000000000000025">2020-01-01 12:24</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000026" data-href="/matches/5e0000000000000000000026">
+      <td><a href="/matches/5e0000000000000000000026">2020-01-01 12:23</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000027" data-href="/matches/5e0000000000000000000027">
+      <td><a href="/matches/5e0000000000000000000027">2020-01-01 12:22</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000028" data-href="/matches/5e0000000000000000000028">
+      <td><a href="/matches/5e0000000000000000000028">2020-01-01 12:21</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000029" data-href="/matches/5e0000000000000000000029">
+      <td><a href="/matches/5e0000000000000000000029">2020-01-01 12:20</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000002a" data-href="/matches/5e000000000000000000002a">
+      <td><a href="/matches/5e000000000000000000002a">2020-01-01 12:19</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000002b" data-href="/matches/5e000000000000000000002b">
+      <td><a href="/matches/5e000000000000000000002b">2020-01-01 12:18</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000002c" data-href="/matches/5e000000000000000000002c">
+      <td><a href="/matches/5e000000000000000000002c">2020-01-01 12:17</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000002d" data-href="/matches/5e000000000000000000002d">
+      <td><a href="/matches/5e000000000000000000002d">2020-01-01 12:16</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000002e" data-href="/matches/5e000000000000000000002e">
+      <td><a href="/matches/5e000000000000000000002e">2020-01-01 12:15</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e000000000000000000002f" data-href="/matches/5e000000000000000000002f">
+      <td><a href="/matches/5e000000000000000000002f">2020-01-01 12:14</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000030" data-href="/matches/5e0000000000000000000030">
+      <td><a href="/matches/5e0000000000000000000030">2020-01-01 12:13</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000031" data-href="/matches/5e0000000000000000000031">
+      <td><a href="/matches/5e0000000000000000000031">2020-01-01 12:12</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000032" data-href="/matches/5e0000000000000000000032">
+      <td><a href="/matches/5e0000000000000000000032">2020-01-01 12:11</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        <li class="disabled">
+            <a href="?page=1&sort=" aria-label="First">
+                1
+            </a>
+        </li>
+        <li class="disabled">
+            <a  aria-label="prev">
+                &laquo;
+            </a>
+        </li>
+        <li class="active">
+            <a href="?page=1&sort=">
+                1 <span class="sr-only">(current)
+            </a>
+        </li>
+        <li >
+            <a href="?page=2&sort=" aria-label="Next">
+                &raquo;
+            </a>
+        </li>
+        <li >
+            <a href="?page=2&sort=" aria-label="Last">
+                2
+            </a>
+        </li>
+    </ul>
+</nav>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: matches last page 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2 id="servers">55 matches</h2>
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        <li >
+            <a href="?page=1&sort=" aria-label="First">
+                1
+            </a>
+        </li>
+        <li >
+            <a href="?page=1&sort=" aria-label="prev">
+                &laquo;
+            </a>
+        </li>
+        <li class="active">
+            <a href="?page=2&sort=">
+                2 <span class="sr-only">(current)
+            </a>
+        </li>
+        <li class="disabled">
+            <a  aria-label="Next">
+                &raquo;
+            </a>
+        </li>
+        <li class="disabled">
+            <a href="?page=2&sort=" aria-label="Last">
+                2
+            </a>
+        </li>
+    </ul>
+</nav>
+<table class="table table-bordered table-hover">
+  <thead>
+    <tr>
+      <th><a href="?page=2&sort=time">Time</a></th>
+      <th class="hidden-xs">Server</th>
+      <th>Map</th>
+      <th class="hidden-xs">Mode</th>
+      <th><a href="?page=2&sort=players">Players</a></th>
+      <th>Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="clickable-row" id="5e0000000000000000000033" data-href="/matches/5e0000000000000000000033">
+      <td><a href="/matches/5e0000000000000000000033">2020-01-01 12:10</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000034" data-href="/matches/5e0000000000000000000034">
+      <td><a href="/matches/5e0000000000000000000034">2020-01-01 12:09</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000035" data-href="/matches/5e0000000000000000000035">
+      <td><a href="/matches/5e0000000000000000000035">2020-01-01 12:08</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000036" data-href="/matches/5e0000000000000000000036">
+      <td><a href="/matches/5e0000000000000000000036">2020-01-01 12:07</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+    <tr class="clickable-row" id="5e0000000000000000000037" data-href="/matches/5e0000000000000000000037">
+      <td><a href="/matches/5e0000000000000000000037">2020-01-01 12:06</a></td>
+      <td class="hidden-xs">Test &lt;b&gt;Arena&lt;/b&gt;</td>
+      <td>Feigned Beliefs (VM)</td>
+      <td class="hidden-xs">CTF</td>
+      <td>2</td>
+      <td>
+        <strong class="team-Imperial">3</strong>
+        /
+        <strong class="team-Phoenix">1</strong>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<nav aria-label="Page navigation">
+    <ul class="pagination">
+        <li >
+            <a href="?page=1&sort=" aria-label="First">
+                1
+            </a>
+        </li>
+        <li >
+            <a href="?page=1&sort=" aria-label="prev">
+                &laquo;
+            </a>
+        </li>
+        <li class="active">
+            <a href="?page=2&sort=">
+                2 <span class="sr-only">(current)
+            </a>
+        </li>
+        <li class="disabled">
+            <a  aria-label="Next">
+                &raquo;
+            </a>
+        </li>
+        <li class="disabled">
+            <a href="?page=2&sort=" aria-label="Last">
+                2
+            </a>
+        </li>
+    </ul>
+</nav>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: match 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+            <h2><a href="/server/10.1.2.3:7777">Test &lt;b&gt;Arena&lt;/b&gt;</a>
+    <span class="match-when">2020-01-01 13:00</span>
+</h2>
+<h3>Feigned Beliefs (VM) (<a href="/matches/5e0000000000000000000001.json">full data</a>)</h3>
+<h4 class="team-Imperial">Imperial won the match!</h4>
+<div class="row">
+    <div class="col-sm-6">
+        <h4><span class="team-Imperial">Imperial</span> (3)</h4>
+        <table class="table table-bordered playertable table-hover">
+        	<thead>
+        		<tr>
+        			<th>Name</th>
+        			<th>Score</th>
+        			<th>O</th>
+        			<th>D</th>
+        			<th>S</th>
+        		</tr>
+        	</thead>
+        	<tbody>
+        		<tr>
+        			<td>
+                        <a href=/player/nw%C2%B0Alpha>nw°Alpha</a>
+                    </td>
+        			<td>30</td>
+        			<td>5</td>
+        			<td>6</td>
+        			<td>7</td>
+        		</tr>
+        	</tbody>
+        </table>    </div>
+    <div class="col-sm-6">
+        <h4><span class="team-Phoenix">Phoenix</span> (1)</h4>
+        <table class="table table-bordered playertable table-hover">
+        	<thead>
+        		<tr>
+        			<th>Name</th>
+        			<th>Score</th>
+        			<th>O</th>
+        			<th>D</th>
+        			<th>S</th>
+        		</tr>
+        	</thead>
+        	<tbody>
+        		<tr>
+        			<td>
+                        <a href=/player/Bravo%25>Bravo%</a>
+        <span title="Stats for this player from this match has not been tracked in their overall rating.
+        This can happen when:
+        1. There were less than 2 people on the server during the match
+        2. Their performance has been diagnosed as cheating or stat padding" style="color: red">&nbsp;(Not tracked)</span>
+                    </td>
+        			<td>10</td>
+        			<td>5</td>
+        			<td>6</td>
+        			<td>7</td>
+        		</tr>
+        	</tbody>
+        </table>    </div>
+</div>
+<h4>Stats</h4>
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-bordered table-hover">
+            <thead>
+                <tr>
+                    <th>Award</th>
+                    <th>Winner</th>
+                    <th>Winner #</th>
+                    <th>Sum #</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr id="" data-href="/matches/">
+                    <td>Flag captures</td>
+                    <td><a class="team-Imperial" href="/player/nw%C2%B0Alpha">nw°Alpha</a></td>
+                    <td>3</td>
+                    <td>4</td>
+                </tr>
+                <tr id="" data-href="/matches/">
+                    <td>MAs (mid-airs)</td>
+                    <td><a class="team-Imperial" href="/player/nw%C2%B0Alpha">nw°Alpha</a></td>
+                    <td>1</td>
+                    <td>2</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: search 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+                    <br>
+                    <div class="alert alert-warning alert-dismissible" role="alert">
+                        2 results
+                    </div>
+            <table class="table table-bordered playertable table-hover">
+	<thead>
+		<tr>
+			<th data-sort-method='numeric' class="hidden-xs">#</th>
+			<th>Name</th>
+			<th data-sort-method='numeric'>Kills</th>
+			<th class="hidden-xs"data-sort-method='numeric'>Deaths</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Kills per minute</th>
+			<th data-sort-method='numeric'>Style</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Flag captures</th>
+			<th data-sort-method='numeric'><span class="hidden-xs">Total </span>Score</th>
+			<th class="hidden-xs">Time played</th>
+			<th class="hidden-xs" data-sort-method='date'>Last seen</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td class="hidden-xs">1</td>
+			<td><a href="/player/nw%C2%B0Alpha">nw°Alpha</a></td>
+			<td>50</td>
+			<td class="hidden-xs">25</td>
+			<td class="hidden-xs">0.08</td>
+			<td>30</td>
+			<td class="hidden-xs">
+          12
+      </td>
+			<td>100</td>
+			<td class="hidden-xs">10 hours</td>
+			<td class="hidden-xs">3 days ago</td>
+		</tr>
+		<tr>
+			<td class="hidden-xs">2</td>
+			<td><a href="/player/Alpha">Alpha</a></td>
+			<td>5</td>
+			<td class="hidden-xs">25</td>
+			<td class="hidden-xs">0.04</td>
+			<td>30</td>
+			<td class="hidden-xs">
+          0
+      </td>
+			<td>100</td>
+			<td class="hidden-xs">2 hours</td>
+			<td class="hidden-xs">4 days ago</td>
+		</tr>
+	</tbody>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`page: search without a result 1`] = `
+"<div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+                    <br>
+                    <div class="alert alert-warning alert-dismissible" role="alert">
+                        0 results
+                    </div>
+            <table class="table table-bordered playertable table-hover">
+	<thead>
+		<tr>
+			<th data-sort-method='numeric' class="hidden-xs">#</th>
+			<th>Name</th>
+			<th data-sort-method='numeric'>Kills</th>
+			<th class="hidden-xs"data-sort-method='numeric'>Deaths</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Kills per minute</th>
+			<th data-sort-method='numeric'>Style</th>
+			<th class="hidden-xs" data-sort-method='numeric'>Flag captures</th>
+			<th data-sort-method='numeric'><span class="hidden-xs">Total </span>Score</th>
+			<th class="hidden-xs">Time played</th>
+			<th class="hidden-xs" data-sort-method='date'>Last seen</th>
+		</tr>
+	</thead>
+	<tbody>
+	</tbody>
+</table>
+        </div>
+      </div>
+    </div>
+"
+`;
+
+exports[`match JSON hides IP addresses 1`] = `
+{
+  "id": "5e0000000000000000000001",
+  "info": {
+    "adminemail": "admin@example.com",
+    "adminname": "admin",
+    "gametype": "CTF",
+    "hostname": "Test <b>Arena</b>",
+    "hostport": "7777",
+    "ip": "10.1.2.3",
+    "mapname": "Feigned Beliefs (VM)",
+    "mapnamefull": "mp-vm-feignedbeliefs",
+    "maxplayers": "32",
+    "numplayers": "2",
+    "teamone": "Imperial",
+    "teamonescore": "3",
+    "teamtwo": "Phoenix",
+    "teamtwoscore": "1",
+  },
+  "result": {
+    "team": "Imperial",
+    "text": "Imperial won the match!",
+  },
+  "stats": [
+    {
+      "avg": 2,
+      "key": "flagCaptureStat",
+      "max": {
+        "name": "nw°Alpha",
+        "team": "Imperial",
+        "value": 3,
+      },
+      "min": {
+        "name": "Bravo%",
+        "team": "Phoenix",
+        "value": 1,
+      },
+      "sum": 4,
+    },
+    {
+      "avg": 1,
+      "key": "statMA",
+      "max": {
+        "name": "nw°Alpha",
+        "team": "Imperial",
+        "value": 1,
+      },
+      "min": {
+        "name": "nw°Alpha",
+        "team": "Imperial",
+        "value": 1,
+      },
+      "sum": 2,
+    },
+  ],
+  "team1": [
+    {
+      "deaths": 2,
+      "defense": 6,
+      "flagCaptureStat": 3,
+      "ipHash": "56adbd712c6632d3ec32ba4e754292656851bbba",
+      "ipHashFirstThree": "686e921207c4e2e0dd03e3ac3ddb7e1434f61dd6",
+      "ipHashFirstTwo": "b365ea35eed358e8f75767e991800e44e85fff84",
+      "kills": 4,
+      "name": "nw°Alpha",
+      "offense": 5,
+      "ping": 20,
+      "score": 30,
+      "starttime": 0,
+      "statHS": 0,
+      "statMA": 1,
+      "style": 7,
+      "team": "Imperial",
+      "url": "/player/nw%C2%B0Alpha",
+      "voice": "voice",
+    },
+  ],
+  "team2": [
+    {
+      "deaths": 2,
+      "defense": 6,
+      "flagCaptureStat": 1,
+      "ipHash": "56adbd712c6632d3ec32ba4e754292656851bbba",
+      "ipHashFirstThree": "686e921207c4e2e0dd03e3ac3ddb7e1434f61dd6",
+      "ipHashFirstTwo": "b365ea35eed358e8f75767e991800e44e85fff84",
+      "isUntracked": true,
+      "kills": 4,
+      "name": "Bravo%",
+      "offense": 5,
+      "ping": 20,
+      "score": 10,
+      "starttime": 0,
+      "statHS": 0,
+      "statMA": 1,
+      "style": 7,
+      "team": "Phoenix",
+      "url": "/player/Bravo%25",
+      "voice": "voice",
+    },
+  ],
+  "when": "2020-01-01T13:00:00.000Z",
+}
+`;

@@ -41,8 +41,8 @@ export async function getServerPlayerCount() {
 router.get(
   '/server/:id',
   asyncHandler(async (req, res, next) => {
-    const id: string = req.params.id;
-    let numDays = req.query.days !== undefined ? parseInt(req.query.days, 10) : 2;
+    const id = req.params.id as string;
+    let numDays = req.query.days !== undefined ? parseInt(req.query.days as string, 10) : 2;
     if (numDays > 30) {
       numDays = 30;
     }

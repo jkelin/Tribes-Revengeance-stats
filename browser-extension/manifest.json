@@ -16,6 +16,6 @@
   },
   "permissions": ["idle"],
   "background": {
-    "scripts": ["lib/lodash.4.17.15.js", "lib/socket.io.2.3.0.dev.js", "ticker.js"]
+    "scripts": ["lib/socket.io.4.8.4.js", "ticker.js"]
   }
 }

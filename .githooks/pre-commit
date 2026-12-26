@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the lint-staged config from package.json. Husky 4 does not support Bun.
+exec bunx --bun --no-install lint-staged

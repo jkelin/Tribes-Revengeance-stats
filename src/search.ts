@@ -28,7 +28,7 @@ function searchPlayers(name: string) {
 router.get(
   '/search',
   asyncHandler(async (req, res) => {
-    const name = req.query.name !== undefined ? decodeURIComponent(req.query.name) : '';
+    const name = req.query.name !== undefined ? decodeURIComponent(req.query.name as string) : '';
     const data = await searchPlayers(name);
 
     res.render('players', {

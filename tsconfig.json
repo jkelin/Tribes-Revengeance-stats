@@ -10,9 +10,10 @@
     "strict": true,
     "noImplicitAny": false,
     "moduleResolution": "node",
-    "suppressImplicitAnyIndexErrors": true,
     "esModuleInterop": true,
     "strictFunctionTypes": false,
+    "skipLibCheck": true,
+    "useUnknownInCatchVariables": false,
     "sourceRoot": "./src",
     "typeRoots": ["./node_modules/@types", "./typings"]
   }

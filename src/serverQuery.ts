@@ -2,7 +2,6 @@ import axios from 'axios';
 import dgram from 'dgram';
 import http from 'http';
 import https from 'https';
-import { isPrivate } from 'ip';
 import net from 'net';
 import { Server } from './db';
 import { handleTribesServerData } from './tracker';
@@ -16,11 +15,18 @@ const masterClient = axios.create({
   responseType: 'text',
 });
 
+const privateAddresses = new net.BlockList();
+privateAddresses.addSubnet('10.0.0.0', 8);
+privateAddresses.addSubnet('127.0.0.0', 8);
+privateAddresses.addSubnet('169.254.0.0', 16);
+privateAddresses.addSubnet('172.16.0.0', 12);
+privateAddresses.addSubnet('192.168.0.0', 16);
+
 const publicIpPromise = masterClient.get('http://ifconfig.me/ip').then((x) => x.data);
 
 const udpSocket = dgram.createSocket('udp4', async (message, remote) => {
   try {
-    const remoteIp = isPrivate(remote.address) ? await publicIpPromise : remote.address;
+    const remoteIp = privateAddresses.check(remote.address) ? await publicIpPromise : remote.address;
 
     const data = parseTribesServerQueryReponse(remoteIp, remote.port - 1, message.toString('utf-8'));
     if (data && data.hostport) {
@@ -131,7 +137,7 @@ export async function queryLiveServers() {
 }
 
 export function setupQueryLiveServers() {
-  return new CronJob({
+  return CronJob.from({
     cronTime: '*/12 * * * * *',
     onTick: queryLiveServers,
     start: true,

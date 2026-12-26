@@ -12,32 +12,57 @@ variables:
 
 build:
   stage: build
-  image: node:12-alpine
+  image: oven/bun:1.4.5-alpine
   cache:
     key: '$CI_PROJECT_ID-dev'
     paths:
       - node_modules/
-      - .yarn
+      - .bun-cache
   before_script:
-    - yarn install --pure-lockfile --cache-folder .yarn
+    - bun install --frozen-lockfile --cache-dir .bun-cache
   script:
-    - yarn build
+    - bun run build
   artifacts:
     paths:
       - dist
 
 lint:
   stage: build
-  image: node:12-alpine
+  image: oven/bun:1.4.5-alpine
   cache:
     key: '$CI_PROJECT_ID-lint'
     paths:
       - node_modules/
-      - .yarn
+      - .bun-cache
   before_script:
-    - yarn install --pure-lockfile --cache-folder .yarn
+    - bun install --frozen-lockfile --cache-dir .bun-cache
   script:
-    - yarn lint
+    - bun run lint
+
+test:
+  stage: build
+  image: oven/bun:1.4.5-alpine
+  services:
+    - name: mongo:3.6
+      alias: mongo
+    - name: influxdb:1.8
+      alias: influxdb
+    - name: redis:6-alpine
+      alias: redis
+  variables:
+    TEST_MONGODB: mongodb://mongo/tribes_test
+    TEST_REDIS: redis://redis:6379/1
+    TEST_INFLUXDB_HOST: influxdb
+  cache:
+    key: '$CI_PROJECT_ID-test'
+    paths:
+      - node_modules/
+      - .bun-cache
+  before_script:
+    - bun install --frozen-lockfile --cache-dir .bun-cache
+    - touch .env
+  script:
+    - bun run test
 
 docker-build:
   stage: release

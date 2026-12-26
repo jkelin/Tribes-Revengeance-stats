@@ -49,7 +49,8 @@ function getMatchData(id: string) {
     .equals(id)
     .findOne()
     .exec()
-    .then((data: IMatchModel) => ({
+    .then((data: IMatchModel | null) => data!)
+    .then((data) => ({
       id: data._id,
       when: data.when,
       result: generateResultInfo(data.basicReport),
@@ -63,7 +64,7 @@ function getMatchData(id: string) {
 router.get(
   '/matches/:id.json',
   asyncHandler(async (req, res, next) => {
-    const data = await getMatchData(req.params.id);
+    const data = await getMatchData(req.params.id as string);
 
     res.json(data);
   })
@@ -72,7 +73,7 @@ router.get(
 router.get(
   '/matches/:id',
   asyncHandler(async (req, res, next) => {
-    const data = await getMatchData(req.params.id);
+    const data = await getMatchData(req.params.id as string);
 
     res.render('match', data);
   })
@@ -141,7 +142,7 @@ export async function getMatchesData(
   };
 }
 
-export function parseSort(sort: 'players' | 'time' | 'score') {
+export function parseSort(sort: any) {
   switch (sort) {
     case 'players':
       return '-numplayers';
@@ -150,7 +151,7 @@ export function parseSort(sort: 'players' | 'time' | 'score') {
   }
 }
 
-export function parsePage(page: string) {
+export function parsePage(page: any) {
   try {
     return parseInt((page || 1) + '', 10);
   } catch (ex) {

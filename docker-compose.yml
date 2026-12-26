@@ -1,0 +1,33 @@
+# Local development databases. Versions match production.
+# Host ports avoid the default MongoDB and Redis ports, which are often taken.
+services:
+  mongo:
+    image: mongo:3.6
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:27018:27017'
+    volumes:
+      - mongo:/data/db
+
+  influxdb:
+    image: influxdb:1.8
+    restart: unless-stopped
+    environment:
+      INFLUXDB_DB: tribes
+      INFLUXDB_REPORTING_DISABLED: 'true'
+      INFLUXDB_HTTP_LOG_ENABLED: 'false'
+    ports:
+      - '127.0.0.1:8086:8086'
+    volumes:
+      - influxdb:/var/lib/influxdb
+
+  redis:
+    image: redis:6-alpine
+    restart: unless-stopped
+    command: redis-server --save '' --appendonly no
+    ports:
+      - '127.0.0.1:6380:6379'
+
+volumes:
+  mongo:
+  influxdb:

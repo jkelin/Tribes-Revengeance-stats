@@ -1,10 +1,9 @@
+import axios from 'axios';
 import { CronJob } from 'cron';
 import { maxBy, meanBy, minBy, sortBy, sumBy, values } from 'lodash';
 import moment from 'moment';
-import github from 'octonode';
 import path from 'path';
-import sha1File from 'sha1-file';
-import timespan from 'timespan';
+import { sha1FileSync } from 'sha1-file';
 import { Request } from '../node_modules/@types/express-serve-static-core';
 import availableMapImages from './data/available-map-images.json';
 import tags from './data/clan-tags.json';
@@ -28,46 +27,32 @@ export function tryConvertIpv6ToIpv4(ip: string) {
 export function getNews() {
   console.info('Fetching news');
 
-  return new Promise<INews[]>((resolve, reject) => {
-    const client = github.client();
-    const repo = client.repo('jkelin/Tribes-Revengeance-stats');
+  return axios
+    .get('https://api.github.com/repos/jkelin/Tribes-Revengeance-stats/commits')
+    .then(({ data }): INews[] => {
+      console.info('News resolved');
 
-    repo.commits((error, commits) => {
-      if (error) {
-        console.error(error.message);
+      return data.map(({ commit, html_url }: any) => ({
+        message: commit.message,
+        date: new Date(commit.author.date),
+        url: html_url,
+      }));
+    })
+    .catch((error): INews[] => {
+      console.error(error.message);
 
-        // return reject(error);
-        return resolve([]);
-      } else {
-        const data: INews[] = [];
-
-        for (const commit of commits) {
-          const message = commit.commit.message;
-          const dateStr = commit.commit.author.date;
-          const url = commit.html_url;
-          const date = new Date(dateStr);
-
-          data.push({
-            message,
-            date,
-            url,
-          });
-        }
-
-        console.info('News resolved');
-
-        return resolve(data);
-      }
+      return [];
     });
-  });
 }
 
 export let tribesNews: Promise<INews[]>;
 
 export function setupNewsFetch() {
-  return new CronJob({
+  return CronJob.from({
     cronTime: '0 0 * * * *',
-    onTick: () => (tribesNews = getNews()),
+    onTick: () => {
+      tribesNews = getNews();
+    },
     start: true,
     runOnInit: true,
   });
@@ -126,8 +111,8 @@ export const handlebarsHelpers: Record<string, (...params: any[]) => string> = {
     return encodeURIComponent(context);
   },
   showMinutes(context) {
-    const span = new timespan.TimeSpan();
-    span.addMinutes(parseInt(context, 10));
+    const total = parseInt(context, 10) || 0;
+    const span = { days: Math.floor(total / 1440), hours: Math.floor(total / 60) % 24, minutes: total % 60 };
     let str = '';
     if (span.days === 1) {
       str += span.days + ' day ';
@@ -204,8 +189,8 @@ export const handlebarsHelpers: Record<string, (...params: any[]) => string> = {
   humanTime(date) {
     return moment(date).format('HH:mm');
   },
-  csshash: () => (sha1File as any)(path.join(__dirname, '..', 'public', 'custom.css')),
-  jshash: () => (sha1File as any)(path.join(__dirname, '..', 'public', 'custom.js')),
+  csshash: () => sha1FileSync(path.join(__dirname, '..', 'public', 'custom.css')),
+  jshash: () => sha1FileSync(path.join(__dirname, '..', 'public', 'custom.js')),
 };
 
 export function matchClan(name: string) {

@@ -8,7 +8,7 @@ import cors from 'cors';
 import express from 'express';
 import { Request, Response } from 'express';
 import Handlebars from 'handlebars';
-import exphbs from 'express-handlebars';
+import { engine } from 'express-handlebars';
 import { allowInsecurePrototypeAccess } from '@handlebars/allow-prototype-access';
 import { createTerminus } from '@godaddy/terminus';
 
@@ -39,7 +39,6 @@ function configureApp() {
   const app = express();
 
   app.use(morgan('tiny'));
-  app.use(Sentry.Handlers.requestHandler());
   app.use(compression());
   app.use(
     cors({
@@ -51,7 +50,7 @@ function configureApp() {
   app.set('views', path.join(__dirname, '../views'));
   app.engine(
     'handlebars',
-    exphbs({
+    engine({
       defaultLayout: 'main',
       helpers: handlebarsHelpers,
       handlebars: allowInsecurePrototypeAccess(Handlebars),
@@ -80,7 +79,7 @@ function configureApp() {
   app.use('/', search.router);
   app.use('/', tracker.router);
 
-  app.use(Sentry.Handlers.errorHandler());
+  Sentry.setupExpressErrorHandler(app);
 
   app.use((err: Error, req: Request, res: Response, next: () => void) => {
     console.error('App error:', err);
@@ -147,7 +146,7 @@ async function main() {
     onShutdown: async () => console.info('Shutdown'),
   });
 
-  await new Promise((resolve) => server.listen(process.env.PORT || 5000, resolve));
+  await new Promise<void>((resolve) => server.listen(process.env.PORT || 5000, resolve));
 
   console.info('App initialized', { address: server.address(), RUN_SERVER_QUERY, RUN_CHAT_QUERY });
 }
